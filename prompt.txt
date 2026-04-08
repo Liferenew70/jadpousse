@@ -1,3 +1,4 @@
+voici ce que je voulais :
 le tuto est bloqué à ce niveau, je fais un git add . et après je fais un commit, mais rien, on avance pas, que faire ?
 je dois écrire comment ? ou est ce erreru de code ?
 
@@ -41,3 +42,2605 @@ mais sur mobile, les choses devront être un peu pétite, trouve des police et r
 metss tous ce qu'on avait, et ajoute tous, les commandes, les fonctionnalités .... 
 
 débrouille toi, ça doit être, responsive sur mobile, tu dois trouver les posotin exatemtn pour cahque appareil
+
+mais j'ai eu un faux site, ma l stylisé :
+--- DEBUT FICHIER: gitGithub/terminal.css ---
+/* =========================================================
+   terminal.css — Styles spécifiques au panneau Terminal
+   ========================================================= */
+
+/* ===== WRAPPER & CORPS ===== */
+.terminal-wrap {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: var(--term-min);
+    overflow: hidden;
+    background: #060810; /* Plus profond que --bg pour l'effet terminal */
+}
+
+.terminal-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    background: #060810;
+}
+
+/* ===== ZONE DE SORTIE (Historique) ===== */
+.term-output {
+    flex: 1;
+    overflow-y: auto;
+    word-break: break-word;
+    margin-bottom: 6px;
+}
+
+/* ===== LIGNES DE TERMINAL ===== */
+.t-line {
+    margin-bottom: 2px;
+    animation: termLineIn 0.12s ease;
+}
+
+@keyframes termLineIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Types de lignes */
+.t-line.cmd  { color: var(--text); }
+.t-line.ok   { color: var(--green); }
+.t-line.err  { color: var(--red); }
+.t-line.warn { color: var(--yellow); }
+.t-line.info { color: var(--text-dim); }
+
+.t-line.sys {
+    color: var(--cyan);
+    font-size: var(--fs-xs);
+    opacity: 0.85;
+}
+
+.t-line.guide {
+    color: var(--cyan);
+    border-left: 2px solid rgba(0,229,255,0.3);
+    padding-left: 10px;
+    margin: 4px 0;
+}
+
+/* Code inline dans le terminal */
+.t-line code {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--cyan);
+    background: rgba(0,229,255,0.08);
+    padding: 0 4px;
+    border-radius: 2px;
+}
+
+
+/* ===== LIGNE D'ENTRÉE ===== */
+.term-input-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Prompt dynamique (ex: jadBoboM@main:~/mon-projet$) */
+.term-prompt {
+    color: var(--green);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-right: 6px;
+}
+
+/* Champ de saisie */
+#term-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-bright);
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    caret-color: var(--green);
+    padding: 0;
+}
+
+#term-input:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#term-input::selection {
+    background: rgba(0,255,136,0.18);
+    color: #fff;
+}
+
+
+/* ===== SUGGESTION (GHOST TEXT) ===== */
+#term-suggest {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--text-muted);
+    opacity: 0.25;
+    pointer-events: none;
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    white-space: pre;
+    padding: 0;
+}
+
+
+/* ===== RESPONSIVE MOBILE ===== */
+@media (max-width: 768px) {
+    .terminal-body {
+        padding: 6px 8px;
+    }
+    
+    .term-prompt {
+        font-size: var(--fs-xs);
+        margin-right: 4px;
+    }
+}
+--- FIN FICHIER ---
+
+--- DEBUT FICHIER: gitGithub/index.html ---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Playground — Simulateur Interactif</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="play.css">
+</head>
+<body>
+
+    <!-- Onboarding Modal -->
+    <div id="onboarding-overlay">
+        <div id="onboarding-box">
+            <div class="onb-header">
+                <span class="onb-logo">Git<span>Play</span></span>
+                <span class="onb-tag">CONFIGURATION INITIALE</span>
+            </div>
+            <p class="onb-desc">Avant de commencer, définis l'identité de ton dépôt distant simulé. Nous supposerons que tu as déjà créé les fichiers <code>index.html</code> et <code>style.css</code> sur ta machine.</p>
+            
+            <div class="onb-field">
+                <label for="inp-user">Nom d'utilisateur GitHub</label>
+                <input type="text" id="inp-user" placeholder="ex: jadBoboM" autocomplete="off" spellcheck="false">
+            </div>
+            
+            <div class="onb-field">
+                <label for="inp-repo">Nom du dépôt (repo)</label>
+                <input type="text" id="inp-repo" placeholder="ex: mon-projet-v2" autocomplete="off" spellcheck="false">
+            </div>
+
+            <button id="btn-start" disabled>Lancer l'environnement</button>
+            <p class="onb-error" id="onb-error"></p>
+        </div>
+    </div>
+
+    <!-- Guide / Accompagnement Panel (flottant) -->
+    <div id="guide-panel" class="hidden">
+        <div class="guide-head">
+            <span class="guide-dot active"></span>
+            <span>Mode Accompagnement</span>
+            <button id="btn-close-guide" title="Arrêter l'accompagnement">✕</button>
+        </div>
+        <div class="guide-body" id="guide-body">
+            <!-- Le texte du guide s'injectera ici en JS -->
+        </div>
+    </div>
+
+    <!-- Toolbar -->
+    <header class="toolbar">
+        <div class="toolbar-left">
+            <span class="tb-logo">Git<span>Play</span></span>
+            <span class="tb-sep">|</span>
+            <span class="tb-repo" id="tb-repo">—</span>
+        </div>
+        <div class="toolbar-right">
+            <label class="toggle-guide" for="chk-guide">
+                <input type="checkbox" id="chk-guide">
+                <span class="toggle-slider"></span>
+                <span class="toggle-text">Accompagnement</span>
+            </label>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="playground-grid">
+        
+        <!-- Panneau 1 : Terminal -->
+        <section class="panel panel-terminal">
+            <div class="panel-bar">
+                <div class="p-dot r"></div>
+                <div class="p-dot y"></div>
+                <div class="p-dot g"></div>
+                <span class="p-title">TERMINAL</span>
+                <div class="p-actions">
+                    <button id="btn-clear-term" title="Effacer (clear)">Vider</button>
+                </div>
+            </div>
+            <div class="term-body" id="term-body">
+                <div class="term-history" id="term-history"></div>
+                <div class="term-input-row">
+                    <span class="term-prompt" id="term-prompt">~ $</span>
+                    <input type="text" id="term-input" autocomplete="off" spellcheck="false" disabled>
+                    <span class="term-suggest" id="term-suggest"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panneau 2 : Graph Git -->
+        <section class="panel panel-graph">
+            <div class="panel-bar">
+                <span class="p-title">GIT GRAPH</span>
+            </div>
+            <div class="graph-container" id="graph-container">
+                <canvas id="git-graph-canvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Panneau 3 : GitHub Simulé -->
+        <section class="panel panel-github">
+            <div class="panel-bar">
+                <div class="p-dot r"></div>
+                <div class="p-dot y"></div>
+                <div class="p-dot g"></div>
+                <span class="p-title" id="gh-title">GITHUB.COM</span>
+            </div>
+            
+            <!-- GitHub Header -->
+            <div class="gh-header">
+                <div class="gh-icon">⬢</div>
+                <div class="gh-meta">
+                    <span class="gh-user" id="gh-user">user</span> / <span class="gh-repo" id="gh-repo">repo</span>
+                    <span class="gh-badge">Public</span>
+                </div>
+            </div>
+
+            <!-- GitHub Tabs -->
+            <div class="gh-tabs">
+                <button class="gh-tab active" data-tab="code">Code</button>
+                <button class="gh-tab" data-tab="commits">Commits <span class="gh-count" id="gh-count-commit">0</span></button>
+                <button class="gh-tab" data-tab="branches">Branches <span class="gh-count" id="gh-count-branch">1</span></button>
+            </div>
+
+            <!-- GitHub Content -->
+            <div class="gh-content">
+                <!-- Tab Code -->
+                <div class="gh-tab-pane active" id="pane-code">
+                    <div class="gh-file-row head">
+                        <span>Fichier</span>
+                        <span>Statut</span>
+                    </div>
+                    <div id="gh-files">
+                        <div class="gh-file-row"><span class="gh-file-icon">📄</span> index.html <span class="gh-status clean">Clean</span></div>
+                        <div class="gh-file-row"><span class="gh-file-icon">🎨</span> style.css <span class="gh-status clean">Clean</span></div>
+                    </div>
+                </div>
+
+                <!-- Tab Commits -->
+                <div class="gh-tab-pane" id="pane-commits">
+                    <div id="gh-commits-list">
+                        <div class="gh-empty">Aucun commit poussé pour le moment.</div>
+                    </div>
+                </div>
+
+                <!-- Tab Branches -->
+                <div class="gh-tab-pane" id="pane-branches">
+                    <div id="gh-branches-list">
+                        <div class="gh-branch-row default"><span class="gh-branch-icon">⭐</span> main <span class="gh-def">Default</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="play.js"></script>
+</body>
+</html>
+--- FIN FICHIER ---
+
+--- DEBUT FICHIER: gitGithub/style.css ---
+/* =========================================================
+   style.css — Layout principal, Explorateur, Editeur, Graph,
+                Resize handles, Onboarding, Guide, Mobile
+   ========================================================= */
+
+/* ===== RESET & VARIABLES ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    /* Couleurs de base */
+    --bg:           #0a0d12;
+    --bg-deep:      #060810;
+    --surface:      #0f1319;
+    --surface2:     #141a22;
+    --border:       #1c2333;
+    --border-light: #252e40;
+    --border-focus: #3a4a66;
+    --text:         #d0d7e2;
+    --text-bright:  #eaf0f6;
+    --text-dim:     #5a6a80;
+    --text-muted:   #3d4a60;
+
+    /* Accents */
+    --green:        #00ff88;
+    --green-dim:    rgba(0,255,136,0.10);
+    --green-border: rgba(0,255,136,0.22);
+    --yellow:       #ffd166;
+    --yellow-dim:   rgba(255,209,102,0.10);
+    --red:          #ff4757;
+    --red-dim:      rgba(255,71,87,0.10);
+    --cyan:         #00e5ff;
+    --cyan-dim:     rgba(0,229,255,0.10);
+    --blue:         #74b9ff;
+    --purple:       #c678dd;
+
+    /* Typographie desktop */
+    --mono:     'JetBrains Mono', monospace;
+    --sans:     'Space Grotesk', sans-serif;
+    --fs-xs:    0.65rem;
+    --fs-sm:    0.75rem;
+    --fs-base:  0.82rem;
+    --fs-md:    0.9rem;
+    --fs-lg:    1.1rem;
+    --fs-xl:    1.4rem;
+
+    /* Layout */
+    --radius:   5px;
+    --toolbar-h: 38px;
+    --explorer-w: 220px;
+    --github-w: 300px;
+    --editor-min: 200px;
+    --term-min: 120px;
+    --graph-min: 80px;
+    --mob-nav-h: 52px;
+    --transition: 0.12s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: var(--fs-base);
+    line-height: 1.55;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* Scrollbar globale */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-focus); }
+
+::selection { background: rgba(0,255,136,0.2); color: #fff; }
+
+
+/* =========================================================
+   ONBOARDING MODAL
+   ========================================================= */
+.onboarding {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    transition: opacity 0.25s ease;
+}
+
+.onboarding.fade-out { opacity: 0; pointer-events: none; }
+
+.onb-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: clamp(24px, 4vw, 40px);
+    max-width: 420px;
+    width: 100%;
+    animation: onbIn 0.3s ease;
+}
+
+@keyframes onbIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+.onb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.onb-logo {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--green);
+    letter-spacing: -0.4px;
+}
+
+.onb-logo-alt { color: var(--text); }
+
+.onb-badge {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--text-dim);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+}
+
+.onb-text {
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    margin-bottom: 24px;
+    line-height: 1.65;
+}
+
+.onb-text code {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--green);
+    background: var(--green-dim);
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+.onb-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.onb-fields label {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.onb-fields input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px 12px;
+    font-family: var(--mono);
+    font-size: var(--fs-base);
+    color: var(--text);
+    outline: none;
+    transition: border-color var(--transition);
+}
+
+.onb-fields input::placeholder { color: var(--text-muted); }
+.onb-fields input:focus { border-color: var(--green); }
+
+#btn-launch {
+    width: 100%;
+    padding: 10px;
+    background: var(--green);
+    color: #000;
+    font-family: var(--sans);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: opacity var(--transition);
+    letter-spacing: 0.2px;
+}
+
+#btn-launch:disabled { opacity: 0.2; cursor: not-allowed; }
+#btn-launch:not(:disabled):hover { opacity: 0.85; }
+
+.onb-err {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--red);
+    margin-top: 10px;
+    min-height: 1em;
+}
+
+
+/* =========================================================
+   GUIDE FLOTTANT
+   ========================================================= */
+.guide {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    width: 320px;
+    max-height: 380px;
+    background: var(--surface);
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+    z-index: 800;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,255,136,0.04);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: guideIn 0.2s ease;
+}
+
+@keyframes guideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.guide-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    background: var(--green-dim);
+    border-bottom: 1px solid var(--green-border);
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--green);
+    flex-shrink: 0;
+}
+
+.guide-pulse {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: gPulse 2s infinite;
+}
+
+@keyframes gPulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,255,136,0.4); }
+    50% { opacity: 0.5; box-shadow: 0 0 0 4px rgba(0,255,136,0); }
+}
+
+#btn-guide-close {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+    transition: color var(--transition);
+}
+
+#btn-guide-close:hover { color: var(--red); }
+
+.guide-scroll {
+    padding: 12px;
+    font-size: var(--fs-sm);
+    color: var(--text-dim);
+    line-height: 1.6;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.guide-scroll .g-step {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--green);
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.guide-scroll .g-hint { color: var(--text); margin-bottom: 8px; }
+
+.guide-scroll code {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--cyan);
+    background: var(--cyan-dim);
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+.guide-scroll .g-warn {
+    display: block;
+    color: var(--yellow);
+    font-size: var(--fs-xs);
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   TOOLBAR
+   ========================================================= */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--toolbar-h);
+    padding: 0 clamp(10px, 2vw, 18px);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    z-index: 50;
+}
+
+.tb-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.tb-logo {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--green);
+    letter-spacing: -0.3px;
+    flex-shrink: 0;
+}
+
+.tb-logo-alt { color: var(--text); }
+
+.tb-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--border-light);
+    flex-shrink: 0;
+}
+
+.tb-repo {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tb-right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Toggle switch */
+.tb-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tb-toggle input { display: none; }
+
+.tb-toggle-track {
+    width: 30px;
+    height: 16px;
+    background: var(--border-light);
+    border-radius: 8px;
+    position: relative;
+    transition: background var(--transition);
+    flex-shrink: 0;
+}
+
+.tb-toggle-track::after {
+    content: '';
+    position: absolute;
+    top: 2px; left: 2px;
+    width: 12px; height: 12px;
+    background: var(--text-dim);
+    border-radius: 50%;
+    transition: all var(--transition);
+}
+
+.tb-toggle input:checked + .tb-toggle-track {
+    background: var(--green-dim);
+}
+
+.tb-toggle input:checked + .tb-toggle-track::after {
+    left: 16px;
+    background: var(--green);
+}
+
+.tb-toggle-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   WORKSPACE — Grid principal
+   ========================================================= */
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+.workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: var(--explorer-w) 4px 1fr 4px var(--github-w);
+    grid-template-rows: 1fr;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--border);
+}
+
+
+/* =========================================================
+   EXPLORATEUR (Sidebar gauche)
+   ========================================================= */
+.explorer {
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 140px;
+}
+
+.exp-section {
+    border-bottom: 1px solid var(--border);
+}
+
+.exp-section-title {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    padding: 8px 12px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.exp-count {
+    background: var(--green-dim);
+    color: var(--green);
+    font-size: 0.58rem;
+    padding: 0px 6px;
+    border-radius: 8px;
+    font-weight: 600;
+    min-width: 16px;
+    text-align: center;
+}
+
+/* Dossier racine */
+.exp-folder {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    cursor: default;
+}
+
+.exp-chevron {
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    transition: transform var(--transition);
+    width: 10px;
+    text-align: center;
+}
+
+.exp-chevron.open { transform: rotate(0deg); }
+.exp-chevron.closed { transform: rotate(-90deg); }
+
+.exp-folder-name {
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* Arbre fichiers */
+.exp-tree {
+    padding: 0 0 8px 22px;
+}
+
+.exp-file {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px 3px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background var(--transition);
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    color: var(--text);
+    position: relative;
+}
+
+.exp-file:hover { background: rgba(255,255,255,0.04); }
+.exp-file.active { background: var(--green-dim); color: var(--green); }
+
+.exp-file-icon {
+    font-size: 0.85rem;
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.exp-file-badge {
+    position: absolute;
+    right: 8px;
+    font-size: 0.55rem;
+    font-weight: 700;
+    font-family: var(--mono);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exp-file-badge.u { background: var(--yellow-dim); color: var(--yellow); }
+.exp-file-badge.a { background: var(--green-dim); color: var(--green); }
+.exp-file-badge.m { background: var(--cyan-dim); color: var(--cyan); }
+
+/* Section modifications */
+.exp-changes {
+    padding: 4px 0;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.exp-change-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 12px;
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+}
+
+.exp-change-letter {
+    font-weight: 700;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    flex-shrink: 0;
+}
+
+.exp-change-letter.u { background: var(--yellow-dim); color: var(--yellow); }
+.exp-change-letter.a { background: var(--green-dim); color: var(--green); }
+.exp-change-letter.m { background: var(--cyan-dim); color: var(--cyan); }
+
+
+/* =========================================================
+   RESIZE HANDLES
+   ========================================================= */
+.resize-handle {
+    background: var(--border);
+    flex-shrink: 0;
+    z-index: 10;
+    transition: background 0.2s ease;
+}
+
+.resize-handle:hover,
+.resize-handle.active {
+    background: var(--green);
+}
+
+.rh-h {
+    width: 4px;
+    cursor: col-resize;
+}
+
+.rh-v {
+    height: 4px;
+    cursor: row-resize;
+}
+
+
+/* =========================================================
+   COLONNE CENTRALE (Editeur + Graph + Terminal)
+   ========================================================= */
+.center-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+
+/* =========================================================
+   EDITEUR
+   ========================================================= */
+.editor-wrap {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    min-height: var(--editor-min);
+    overflow: hidden;
+}
+
+/* Onglets fichiers */
+.editor-tabs {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    flex-shrink: 0;
+    min-height: 32px;
+}
+
+.editor-tab {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--transition);
+    position: relative;
+}
+
+.editor-tab:hover { color: var(--text); background: rgba(255,255,255,0.02); }
+
+.editor-tab.active {
+    color: var(--text-bright);
+    background: var(--bg);
+}
+
+.editor-tab-badge {
+    font-size: 0.5rem;
+    font-weight: 700;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.editor-tab-badge.u { background: var(--yellow-dim); color: var(--yellow); }
+.editor-tab-badge.a { background: var(--green-dim); color: var(--green); }
+.editor-tab-badge.m { background: var(--cyan-dim); color: var(--cyan); }
+
+/* Barre info (bas de l'editeur) */
+.editor-infobar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 12px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    min-height: 20px;
+}
+
+.editor-pos { color: var(--text-dim); }
+
+/* Corps editeur */
+.editor-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--bg-deep);
+}
+
+.line-numbers {
+    padding: 10px 0;
+    background: var(--bg-deep);
+    border-right: 1px solid var(--border);
+    text-align: right;
+    user-select: none;
+    overflow: hidden;
+    min-width: 36px;
+    flex-shrink: 0;
+}
+
+.line-numbers div {
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    padding: 0 8px 0 4px;
+    line-height: 1.55;
+    height: calc(var(--fs-sm) * 1.55);
+}
+
+#code-area {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    padding: 10px 12px;
+    resize: none;
+    tab-size: 2;
+    white-space: pre;
+    overflow: auto;
+    min-width: 0;
+}
+
+#code-area:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#code-area::selection {
+    background: rgba(0,255,136,0.18);
+}
+
+
+/* =========================================================
+   GRAPH
+   ========================================================= */
+.graph-wrap {
+    flex: 1;
+    min-height: var(--graph-min);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.panel-bar {
+    display: flex;
+    align-items: center;
+    padding: 5px 12px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    min-height: 28px;
+}
+
+.panel-bar-title {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    flex: 1;
+}
+
+.panel-bar-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.panel-bar-btn {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    padding: 2px 7px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.panel-bar-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.graph-canvas-wrap {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-deep);
+}
+
+#git-graph {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =========================================================
+   NAVIGATION MOBILE
+   ========================================================= */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: var(--mob-nav-h);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    z-index: 900;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 4px;
+}
+
+.mob-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition);
+    flex: 1;
+    max-width: 72px;
+}
+
+.mob-btn span {
+    font-family: var(--mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.3px;
+}
+
+.mob-btn.active {
+    color: var(--green);
+    background: var(--green-dim);
+}
+
+.mob-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLETTE
+   ========================================================= */
+@media (max-width: 1024px) {
+    :root {
+        --explorer-w: 180px;
+        --github-w: 260px;
+    }
+
+    .workspace {
+        grid-template-columns: var(--explorer-w) 4px 1fr 4px var(--github-w);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE (< 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+    :root {
+        /* Tailles police reduites pour mobile */
+        --fs-xs:    0.58rem;
+        --fs-sm:    0.68rem;
+        --fs-base:  0.76rem;
+        --fs-md:    0.82rem;
+        --fs-lg:    1rem;
+        --fs-xl:    1.2rem;
+        --toolbar-h: 34px;
+        --mob-nav-h: 50px;
+    }
+
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .app {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    /* Navigation mobile visible */
+    .mobile-nav {
+        display: flex;
+    }
+
+    /* Grid simplifie : une seule colonne */
+    .workspace {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - var(--toolbar-h) - var(--mob-nav-h));
+    }
+
+    /* Tous les panneaux prennent 100% largeur */
+    .resize-handle { display: none; }
+
+    .explorer,
+    .center-col,
+    .github-wrap {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    /* Un seul panneau visible a la fois sur mobile */
+    .explorer,
+    .center-col,
+    .github-wrap {
+        display: none;
+    }
+
+    .explorer.mob-active,
+    .center-col.mob-active,
+    .github-wrap.mob-active {
+        display: flex;
+        flex: 1;
+    }
+
+    /* Sur mobile, le center-col prend la hauteur dispo */
+    .center-col.mob-active {
+        min-height: 60vh;
+    }
+
+    /* Guide flottant plus petit */
+    .guide {
+        width: calc(100% - 24px);
+        left: 12px;
+        right: 12px;
+        bottom: calc(var(--mob-nav-h) + 8px);
+        max-height: 180px;
+    }
+
+    /* Onboarding */
+    .onb-card {
+        padding: 20px;
+    }
+
+    .onb-logo { font-size: 1.1rem; }
+    .onb-text { font-size: 0.78rem; }
+    .onb-fields input { font-size: var(--fs-base); padding: 8px 10px; }
+    #btn-launch { padding: 9px; font-size: var(--fs-md); }
+
+    /* Toolbar */
+    .toolbar { padding: 0 10px; }
+    .tb-logo { font-size: 0.85rem; }
+    .tb-toggle-label { display: none; }
+
+    /* Editeur onglets */
+    .editor-tab { padding: 5px 10px; font-size: var(--fs-xs); }
+
+    /* Line numbers */
+    .line-numbers { min-width: 28px; }
+    .line-numbers div { font-size: var(--fs-xs); padding: 0 6px 0 2px; }
+
+    /* Code area */
+    #code-area { font-size: var(--fs-sm); padding: 8px; }
+
+    /* Panel bar */
+    .panel-bar { padding: 4px 10px; }
+    .panel-bar-title { font-size: 0.52rem; }
+}
+
+
+/* =========================================================
+   RESPONSIVE — PETIT MOBILE (< 400px)
+   ========================================================= */
+@media (max-width: 400px) {
+    :root {
+        --fs-xs:    0.54rem;
+        --fs-sm:    0.64rem;
+        --fs-base:  0.72rem;
+    }
+
+    .toolbar { height: 30px; }
+    .tb-sep { display: none; }
+
+    .exp-folder-name { font-size: var(--fs-xs); }
+    .exp-file { font-size: var(--fs-xs); padding: 2px 8px 2px 10px; }
+
+    .editor-tab { padding: 4px 8px; font-size: 0.52rem; }
+    .line-numbers { min-width: 24px; }
+    #code-area { font-size: var(--fs-xs); }
+
+    .mob-btn { padding: 5px 4px; }
+    .mob-btn span { font-size: 0.48rem; }
+    .mob-btn svg { width: 15px; height: 15px; }
+
+    .guide { max-height: 150px; bottom: calc(var(--mob-nav-h) + 4px); }
+    .guide-head { padding: 7px 10px; font-size: var(--fs-xs); }
+    .guide-scroll { padding: 8px 10px; font-size: var(--fs-xs); }
+}
+--- FIN FICHIER ---
+
+--- DEBUT FICHIER: gitGithub/github.css ---
+/* =========================================================
+   github.css — Styles spécifiques au panneau GitHub simulé
+   ========================================================= */
+
+/* ===== WRAPPER ===== */
+.github-wrap {
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 180px;
+}
+
+
+/* ===== HEADER REPO ===== */
+.gh-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.gh-icon {
+    font-size: 1.3rem;
+    color: var(--text-dim);
+    flex-shrink: 0;
+}
+
+.gh-ids {
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    min-width: 0;
+}
+
+.gh-user {
+    color: var(--cyan);
+    flex-shrink: 0;
+}
+
+.gh-slash {
+    color: var(--text-dim);
+    margin: 0 2px;
+    flex-shrink: 0;
+}
+
+.gh-repo {
+    color: var(--text-bright);
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gh-vis {
+    font-size: 0.58rem;
+    padding: 1px 7px;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    color: var(--text-dim);
+    margin-left: 8px;
+    flex-shrink: 0;
+    letter-spacing: 0.3px;
+}
+
+
+/* ===== ONGLETS ===== */
+.gh-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    overflow-x: auto;
+    background: var(--surface);
+}
+
+.gh-tab {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    padding: 8px 14px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gh-tab:hover {
+    color: var(--text);
+    background: rgba(255,255,255,0.015);
+}
+
+.gh-tab.active {
+    color: var(--text-bright);
+    border-bottom-color: var(--green);
+}
+
+.gh-tab-count {
+    font-size: 0.56rem;
+    background: var(--surface2);
+    padding: 0px 6px;
+    border-radius: 10px;
+    color: var(--text-dim);
+    min-width: 16px;
+    text-align: center;
+}
+
+
+/* ===== CONTENU ONGLETS ===== */
+.gh-content {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    background: var(--surface);
+}
+
+.gh-pane {
+    display: none;
+}
+
+.gh-pane.active {
+    display: block;
+}
+
+
+/* ===== ONGLET CODE : FICHIERS ===== */
+.gh-file-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 14px;
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.01);
+}
+
+.gh-file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--text);
+    transition: background var(--transition);
+    gap: 8px;
+}
+
+.gh-file-row:last-child {
+    border-bottom: none;
+}
+
+.gh-file-row:hover {
+    background: rgba(255,255,255,0.02);
+}
+
+.gh-file-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gh-file-icon {
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* Badges de statut fichier */
+.gh-file-status {
+    font-size: 0.55rem;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.gh-file-status.clean {
+    background: rgba(0,255,136,0.06);
+    color: var(--green);
+    border: 1px solid rgba(0,255,136,0.12);
+}
+
+.gh-file-status.modified {
+    background: rgba(0,229,255,0.06);
+    color: var(--cyan);
+    border: 1px solid rgba(0,229,255,0.12);
+}
+
+.gh-file-status.staged {
+    background: rgba(255,209,102,0.06);
+    color: var(--yellow);
+    border: 1px solid rgba(255,209,102,0.12);
+}
+
+.gh-file-status.added {
+    background: rgba(0,255,136,0.06);
+    color: var(--green);
+    border: 1px solid rgba(0,255,136,0.12);
+}
+
+.gh-file-status.deleted {
+    background: rgba(255,71,87,0.06);
+    color: var(--red);
+    border: 1px solid rgba(255,71,87,0.12);
+}
+
+
+/* ===== BOUTON SIMULER MODIFICATION ===== */
+.gh-sim-btn {
+    display: block;
+    width: calc(100% - 28px);
+    margin: 14px auto;
+    padding: 8px 12px;
+    background: transparent;
+    border: 1px dashed var(--border-light);
+    border-radius: var(--radius);
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    cursor: pointer;
+    transition: all var(--transition);
+    text-align: center;
+}
+
+.gh-sim-btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(0,229,255,0.04);
+}
+
+
+/* ===== ONGLET COMMITS ===== */
+.gh-commit-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    transition: background var(--transition);
+}
+
+.gh-commit-row:hover {
+    background: rgba(255,255,255,0.015);
+}
+
+.gh-commit-row:last-child {
+    border-bottom: none;
+}
+
+.gh-commit-hash {
+    color: var(--cyan);
+    font-size: var(--fs-xs);
+    flex-shrink: 0;
+    margin-top: 1px;
+    letter-spacing: 0.3px;
+}
+
+.gh-commit-msg {
+    color: var(--text);
+    flex: 1;
+    min-width: 0;
+    line-height: 1.45;
+}
+
+.gh-commit-time {
+    color: var(--text-muted);
+    font-size: 0.55rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+    white-space: nowrap;
+}
+
+/* Merge commit */
+.gh-commit-msg.merge {
+    color: var(--purple);
+    font-style: italic;
+}
+
+/* Revert commit */
+.gh-commit-msg.revert {
+    color: var(--yellow);
+}
+
+
+/* ===== ONGLET BRANCHES ===== */
+.gh-branch-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--text);
+    transition: background var(--transition);
+}
+
+.gh-branch-row:last-child {
+    border-bottom: none;
+}
+
+.gh-branch-row:hover {
+    background: rgba(255,255,255,0.015);
+}
+
+.gh-branch-row.default {
+    background: var(--green-dim);
+}
+
+.gh-branch-row.default:hover {
+    background: rgba(0,255,136,0.14);
+}
+
+.gh-branch-icon {
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    width: 18px;
+    text-align: center;
+}
+
+.gh-branch-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.gh-branch-badge {
+    font-size: 0.54rem;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.gh-branch-badge.def {
+    background: var(--green-dim);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+}
+
+.gh-branch-badge.tracked {
+    background: rgba(0,229,255,0.06);
+    color: var(--cyan);
+    border: 1px solid rgba(0,229,255,0.15);
+}
+
+
+/* ===== ÉTAT VIDE ===== */
+.gh-empty {
+    padding: 28px 14px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-style: italic;
+    line-height: 1.5;
+}
+
+
+/* ===== RESPONSIVE MOBILE ===== */
+@media (max-width: 768px) {
+    .gh-header {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .gh-icon { font-size: 1.1rem; }
+    .gh-ids { font-size: var(--fs-xs); }
+    .gh-vis { font-size: 0.52rem; margin-left: 6px; }
+
+    .gh-tab {
+        padding: 6px 10px;
+        font-size: 0.54rem;
+    }
+
+    .gh-file-head {
+        padding: 5px 12px;
+        font-size: 0.5rem;
+    }
+
+    .gh-file-row {
+        padding: 6px 12px;
+        font-size: var(--fs-xs);
+    }
+
+    .gh-file-status { font-size: 0.5rem; padding: 0px 5px; }
+
+    .gh-commit-row {
+        padding: 6px 12px;
+        gap: 8px;
+    }
+
+    .gh-commit-hash { font-size: var(--fs-xs); }
+    .gh-commit-msg { font-size: var(--fs-xs); }
+    .gh-commit-time { font-size: 0.5rem; }
+
+    .gh-branch-row {
+        padding: 6px 12px;
+        font-size: var(--fs-xs);
+    }
+
+    .gh-sim-btn {
+        font-size: var(--fs-xs);
+        padding: 7px 10px;
+        width: calc(100% - 24px);
+    }
+}
+
+@media (max-width: 400px) {
+    .gh-ids { flex-wrap: wrap; }
+    .gh-slash { display: none; }
+    .gh-file-icon { font-size: 0.75rem; }
+    .gh-commit-row { flex-wrap: wrap; }
+    .gh-commit-time { width: 100%; margin-top: -2px; }
+}
+--- FIN FICHIER ---
+
+--- DEBUT FICHIER: gitGithub/play.js ---
+/* =========================================================
+   GitPlay — play.js
+   Moteur complet : VFS, Terminal, Git, UI, Tutoriel
+   ========================================================= */
+(function () {
+    'use strict';
+
+    /* ---------------------------------------------------------
+       1. ÉTAT GLOBAL (VFS + GIT + UI)
+       --------------------------------------------------------- */
+    const state = {
+        user: '',
+        repo: '',
+        vfs: {}, // { 'index.html': { content: '', tracked: false, staged: false } }
+        git: {
+            initialized: false,
+            branch: 'main',
+            branches: [{ name: 'main', color: '#4ec9b0' }],
+            commits: [],
+            remoteCommits: [],
+            headIdx: -1,
+            remotes: {},
+            stash: []
+        },
+        ui: {
+            activeFile: null,
+            openTabs: [],
+            activePanel: 'explorer'
+        },
+        tutorial: { active: false, step: 0 },
+        history: [],
+        histIdx: -1
+    };
+
+    function genHash() { return Math.random().toString(16).substr(2, 7); }
+    function now() { const d = new Date(); return `${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}`; }
+    function getBranchColor(name) { return name === 'main' ? '#4ec9b0' : name === 'junior' ? '#dcdcaa' : '#569cd6'; }
+
+    /* ---------------------------------------------------------
+       2. DOM ELEMENTS
+       --------------------------------------------------------- */
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+
+    const inpUser = $('#inp-user'), inpRepo = $('#inp-repo'), btnStart = $('#btn-start'), onbError = $('#onb-error');
+    const overlay = $('#onboarding-overlay'), app = $('#app'), statusBar = $('#status-bar');
+    const ghUser = $('#gh-user'), ghRepo = $('#gh-repo');
+    const sbBranch = $('#sb-branch');
+    const chkGuide = $('#chk-guide'), guidePanel = $('#guide-panel'), guideBody = $('#guide-body'), btnCloseGuide = $('#btn-close-guide');
+    
+    const sidebar = $('#sidebar');
+    const fileTree = $('#file-tree'), changesList = $('#changes-list');
+    const editorTabs = $('#editor-tabs'), editorContainer = $('#editor-container'), editorWelcome = $('#editor-welcome');
+    const graphContainer = $('#graph-container'), canvas = $('#git-graph-canvas'), ctxG = canvas.getContext('2d');
+    
+    const termHistory = $('#term-history'), termInput = $('#term-input'), termPrompt = $('#term-prompt'), termSuggest = $('#term-suggest');
+    const btnClear = $('#btn-clear');
+
+    const ghEditBtn = $('#gh-edit-btn');
+    const ghFilesList = $('#gh-files-list'), ghCommitsList = $('#gh-commits-list'), ghBranchesList = $('#gh-branches-list');
+    const ghCountC = $('#gh-count-c'), ghCountB = $('#gh-count-b');
+
+    /* ---------------------------------------------------------
+       3. ONBOARDING & INIT
+       --------------------------------------------------------- */
+    function checkOnb() { btnStart.disabled = !(inpUser.value.trim() && inpRepo.value.trim()); }
+    inpUser.addEventListener('input', checkOnb);
+    inpRepo.addEventListener('input', checkOnb);
+
+    btnStart.addEventListener('click', () => {
+        state.user = inpUser.value.trim().replace(/\s+/g, '-');
+        state.repo = inpRepo.value.trim().replace(/\s+/g, '-');
+        if (!/^[a-zA-Z0-9_-]+$/.test(state.user) || !/^[a-zA-Z0-9_.-]+$/.test(state.repo)) {
+            onbError.textContent = 'Caractères invalides.'; return;
+        }
+        overlay.style.display = 'none';
+        app.classList.remove('hidden');
+        statusBar.classList.remove('hidden');
+        ghUser.textContent = state.user; ghRepo.textContent = state.repo;
+        
+        // Init VFS
+        state.vfs = {
+            'index.html': { content: '<h1>Mon Super Site</h1>\n', tracked: false, staged: false },
+            'style.css': { content: 'body {\n  background: #fff;\n  color: #333;\n}\n', tracked: false, staged: false }
+        };
+        
+        updatePrompt();
+        renderExplorer();
+        renderGithub();
+        termInput.disabled = false;
+        termInput.focus();
+        addLine(`Workspace "${state.repo}" ouvert.`, 'sys');
+        addLine('Tape "help" pour les commandes.', 'info');
+    });
+
+    /* ---------------------------------------------------------
+       4. UI RENDERING
+       --------------------------------------------------------- */
+    function updatePrompt() {
+        termPrompt.textContent = `${state.user}@${state.git.branch}:~/${state.repo}$ `;
+    }
+
+    // --- Explorateur & Modifications (U, A, M) ---
+    function renderExplorer() {
+        let treeHtml = '';
+        let changesHtml = '';
+        for (const [name, file] of Object.entries(state.vfs)) {
+            const isActive = state.ui.activeFile === name ? 'active' : '';
+            const icon = name.endsWith('.html') ? '🌐' : name.endsWith('.css') ? '🎨' : name.endsWith('.js') ? '⚡' : '📄';
+            treeHtml += `<div class="file-item ${isActive}" data-file="${name}"><span class="file-icon">${icon}</span>${name}</div>`;
+            
+            if (!file.tracked && !file.staged) {
+                changesHtml += `<div class="change-item"><span class="file-status u">U</span>${name}</div>`;
+            } else if (file.staged) {
+                changesHtml += `<div class="change-item"><span class="file-status a">A</span>${name}</div>`;
+            } else if (file.tracked && file.content !== state.getLastCommittedContent(name)) {
+                changesHtml += `<div class="change-item"><span class="file-status m">M</span>${name}</div>`;
+            }
+        }
+        fileTree.innerHTML = treeHtml;
+        changesList.innerHTML = changesHtml || '<div style="padding:8px 16px;font-size:0.8rem;color:#858585">Aucune modification</div>';
+
+        // Attach click events
+        fileTree.querySelectorAll('.file-item').forEach(el => {
+            el.addEventListener('click', () => openFile(el.dataset.file));
+        });
+    }
+
+    // Helper pour sauvegarder le contenu lors du commit
+    state.getLastCommittedContent = function(name) {
+        if (!this.git.initialized) return state.vfs[name]?.content || '';
+        // On remonte l'historique pour trouver le dernier contenu commité pour ce fichier
+        for (let i = this.git.commits.length - 1; i >= 0; i--) {
+            if (this.git.commits[i].files[name] !== undefined) return this.git.commits[i].files[name];
+        }
+        return '';
+    };
+
+    // --- Éditeur ---
+    function openFile(name) {
+        if (!state.ui.openTabs.includes(name)) state.ui.openTabs.push(name);
+        state.ui.activeFile = name;
+        renderTabs();
+        renderEditor();
+        renderExplorer();
+        closeMobileSidebar();
+    }
+
+    function renderTabs() {
+        editorTabs.innerHTML = state.ui.openTabs.map(name => {
+            const isActive = name === state.ui.activeFile ? 'active' : '';
+            return `<div class="editor-tab ${isActive}" data-file="${name}">${name}<span class="close-tab" data-close="${name}">✕</span></div>`;
+        }).join('');
+        
+        editorTabs.querySelectorAll('.editor-tab').forEach(el => {
+            el.addEventListener('click', (e) => {
+                if (e.target.dataset.close) {
+                    closeTab(e.target.dataset.close);
+                } else {
+                    openFile(el.dataset.file);
+                }
+            });
+        });
+    }
+
+    function closeTab(name) {
+        state.ui.openTabs = state.ui.openTabs.filter(t => t !== name);
+        if (state.ui.activeFile === name) {
+            state.ui.activeFile = state.ui.openTabs[0] || null;
+        }
+        renderTabs(); renderEditor(); renderExplorer();
+    }
+
+    function renderEditor() {
+        editorContainer.querySelectorAll('.code-textarea').forEach(el => el.remove());
+        editorWelcome.style.display = state.ui.activeFile ? 'none' : 'flex';
+        
+        if (state.ui.activeFile && state.vfs[state.ui.activeFile]) {
+            const textarea = document.createElement('textarea');
+            textarea.className = 'code-textarea';
+            textarea.value = state.vfs[state.ui.activeFile].content;
+            textarea.spellcheck = false;
+            
+            textarea.addEventListener('input', (e) => {
+                state.vfs[state.ui.activeFile].content = e.target.value;
+                // Si le fichier est suivi mais pas stagé, il devient Modified
+                const file = state.vfs[state.ui.activeFile];
+                if (file.tracked && !file.staged) {
+                    renderExplorer(); // Met à jour le statut M
+                }
+                // Si on est à l'étape du tuto "edit", avancer
+                if (state.tutorial.active && state.tutorial.step === 4 && state.ui.activeFile === 'index.html' && e.target.value.includes('<p>')) {
+                    advanceTutorial();
+                }
+                if (state.tutorial.active && state.tutorial.step === 10 && state.ui.activeFile === 'index.html' && e.target.value.includes('<p>deuxième')) {
+                    advanceTutorial();
+                }
+                if (state.tutorial.active && state.tutorial.step === 14 && state.ui.activeFile === 'index.html' && e.target.value.includes('<a>')) {
+                    advanceTutorial();
+                }
+            });
+            editorContainer.appendChild(textarea);
+        }
+    }
+
+    // --- Graph Canvas ---
+    let resizeObserver = new ResizeObserver(() => drawGraph());
+    
+    function drawGraph() {
+        if (!graphContainer.offsetParent) return; // Si caché
+        const dpr = window.devicePixelRatio || 1;
+        const rect = graphContainer.getBoundingClientRect();
+        canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+        canvas.style.width = rect.width + 'px'; canvas.style.height = rect.height + 'px';
+        ctxG.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctxG.clearRect(0, 0, rect.width, rect.height);
+        
+        const commits = state.git.commits;
+        if (!commits.length) {
+            ctxG.fillStyle = '#858585'; ctxG.font = '12px "JetBrains Mono"'; ctxG.textAlign = 'center';
+            ctxG.fillText('Aucun commit', rect.width/2, rect.height/2); return;
+        }
+
+        const cols = {}; let cIdx = 0;
+        [...new Set(commits.map(c => c.branch))].forEach(b => { cols[b] = cIdx++; });
+        const colW = Math.min(60, (rect.width - 40) / Math.max(1, cIdx));
+        const rowH = 40, startX = 30, startY = 20;
+
+        commits.forEach((c, i) => {
+            const x = startX + (cols[c.branch] || 0) * colW;
+            const y = startY + i * rowH;
+            const color = getBranchColor(c.branch);
+
+            c.parents.forEach(pHash => {
+                const pI = commits.findIndex(pc => pc.hash === pHash);
+                if (pI > -1) {
+                    const p = commits[pI]; const px = startX + (cols[p.branch] || 0) * colW; const py = startY + pI * rowH;
+                    ctxG.beginPath(); ctxG.moveTo(px, py);
+                    if (px === x) { ctxG.lineTo(x, y); } else { ctxG.bezierCurveTo(px, py+15, x, y-15, x, y); }
+                    ctxG.strokeStyle = '#3e3e3e'; ctxG.lineWidth = 2; ctxG.stroke();
+                }
+            });
+            ctxG.beginPath(); ctxG.arc(x, y, c.isMerge ? 7 : 5, 0, Math.PI * 2);
+            ctxG.fillStyle = color; ctxG.fill();
+            if (c.isMerge) { ctxG.strokeStyle = '#1e1e1e'; ctxG.lineWidth = 2; ctxG.stroke(); }
+
+            ctxG.fillStyle = '#858585'; ctxG.font = '9px "JetBrains Mono"'; ctxG.textAlign = 'left';
+            ctxG.fillText(c.hash, x + 12, y + 3);
+            ctxG.fillStyle = '#cccccc'; ctxG.font = '10px "Space Grotesk"';
+            ctxG.fillText(c.msg.substring(0, 20) + (c.msg.length>20?'...':''), x + 70, y + 3);
+            if (i === state.git.headIdx) {
+                ctxG.fillStyle = color; ctxG.font = 'bold 9px "JetBrains Mono"'; ctxG.fillText('HEAD', x + 12, y - 10);
+            }
+        });
+    }
+
+    // --- GitHub UI ---
+    function renderGithub() {
+        const remotes = state.git.remoteCommits;
+        // Fichiers
+        let fHtml = '';
+        for (const name in state.vfs) {
+            const icon = name.endsWith('.html') ? '📄' : '🎨';
+            fHtml += `<div class="gh-file-row">${icon} ${name}</div>`;
+        }
+        ghFilesList.innerHTML = fHtml;
+
+        // Commits
+        ghCountC.textContent = remotes.length;
+        ghCommitsList.innerHTML = remotes.length ? remotes.slice().reverse().map(c => 
+            `<div class="gh-commit-row"><span class="gh-commit-hash">${c.hash}</span> ${c.msg} <span style="float:right;color:#858585">${c.time}</span></div>`
+        ).join('') : '<div style="padding:10px;color:#858585;font-size:0.8rem;text-align:center">Aucun commit</div>';
+
+        // Branches
+        const pushedBranches = state.git.branches.filter(b => b.track);
+        ghCountB.textContent = pushedBranches.length;
+        ghBranchesList.innerHTML = pushedBranches.map(b => 
+            `<div class="gh-branch-row">${b.name} ${b.name==='main'?'<span style="color:#4ec9b0;font-size:0.7rem">DEFAULT</span>':''}</div>`
+        ).join('');
+    }
+
+    // --- Sidebar Mobile ---
+    function closeMobileSidebar() { if(window.innerWidth <= 768) sidebar.classList.remove('mobile-open'); }
+    $$('.ab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            $$('.ab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            $$('.sidebar-content').forEach(p => p.classList.remove('active'));
+            const panelId = btn.dataset.panel;
+            $(`#panel-${panelId}`).classList.add('active');
+            if(window.innerWidth <= 768) sidebar.classList.add('mobile-open');
+            if (panelId === 'git-graph') setTimeout(drawGraph, 50);
+        });
+    });
+    $$('.gh-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            $$('.gh-tab').forEach(t => t.classList.remove('active'));
+            $$('.gh-tab-pane').forEach(p => p.classList.remove('active'));
+            tab.classList.add('active');
+            $(`#pane-${tab.dataset.tab}`).classList.add('active');
+        });
+    });
+
+    /* ---------------------------------------------------------
+       5. TERMINAL LOGIC
+       --------------------------------------------------------- */
+    function addLine(text, cls) {
+        const d = document.createElement('div');
+        d.className = 't-line ' + (cls || '');
+        d.innerHTML = text; termHistory.appendChild(d);
+        termHistory.scrollTop = termHistory.scrollHeight;
+    }
+
+    termInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab' && termSuggest.textContent) { e.preventDefault(); termInput.value += termSuggest.textContent; termSuggest.textContent = ''; }
+        if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (state.histIdx < state.history.length - 1) { state.histIdx++; termInput.value = state.history[state.history.length - 1 - state.histIdx]; termInput.dispatchEvent(new Event('input')); }
+        }
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const val = termInput.value.trim(); termInput.value = ''; termSuggest.textContent = '';
+            if (val) { state.history.push(val); state.histIdx = -1; processCmd(val); }
+        }
+    });
+
+    termInput.addEventListener('input', () => {
+        const v = termInput.value; termSuggest.textContent = '';
+        if (!v || !v.startsWith('git')) return;
+        for (let i = 0; i < GIT_CMDS.length; i++) {
+            if (GIT_CMDS[i].s.startsWith(v) && GIT_CMDS[i].s !== v) { termSuggest.textContent = GIT_CMDS[i].s.slice(v.length); break; }
+        }
+    });
+
+    btnClear.addEventListener('click', () => { termHistory.innerHTML = ''; });
+
+    /* ---------------------------------------------------------
+       6. COMMANDES SHELL & GIT
+       --------------------------------------------------------- */
+    const GIT_CMDS = [
+        'git init', 'git status', 'git add .', 'git add ', 'git commit -m ', 'git log', 'git log --oneline --graph',
+        'git diff', 'git branch', 'git branch ', 'git branch -d ', 'git branch -D ',
+        'git switch ', 'git switch -c ', 'git checkout ', 'git checkout -b ', 'git merge ',
+        'git push', 'git push -u origin ', 'git push origin --delete ', 'git pull', 'git fetch',
+        'git remote -v', 'git remote add origin ', 'git remote remove ',
+        'git stash', 'git stash pop', 'git stash list',
+        'git reset --soft HEAD~', 'git reset --hard HEAD~', 'git reset --hard ', 'git revert ',
+        'git rebase ', 'git cherry-pick ', 'git reflog', 'git commit --amend'
+    ];
+
+    function processCmd(raw) {
+        addLine(`<span style="color:#4ec9b0">${termPrompt.textContent}</span>${raw}`, 'cmd');
+        const parts = raw.split(/\s+/);
+        const cmd = parts[0];
+
+        if (cmd === 'clear') { termHistory.innerHTML = ''; return; }
+        if (cmd === 'exit') { addLine('Impossible de fermer le terminal intégré.', 'err'); return; }
+        if (cmd === 'help') { return cmdHelp(); }
+        
+        // Shell basics
+        if (cmd === 'pwd') { addLine(`/home/${state.user}/${state.repo}`, 'info'); return; }
+        if (cmd === 'ls' || cmd === 'ls -a') {
+            let list = Object.keys(state.vfs);
+            if (cmd === 'ls -a') list = ['.', '..', '.git', ...list];
+            addLine(list.join('  '), 'info'); return;
+        }
+        if (cmd === 'mkdir' || cmd === 'mkdir -p') {
+            const dir = parts[parts.length - 1];
+            if (!dir) { addLine('mkdir: opérande manquant', 'err'); return; }
+            if (!state.vfs[dir]) { state.vfs[dir] = { content: '', tracked: false, staged: false }; addLine(`Dossier ${dir} créé.`, 'ok'); renderExplorer(); }
+            else addLine(`mkdir: ne peut pas créer le répertoire '${dir}': Le fichier existe`, 'err');
+            return;
+        }
+        if (cmd === 'touch') {
+            const file = parts[1];
+            if (!file) { addLine('touch: opérande manquant', 'err'); return; }
+            if (!state.vfs[file]) { state.vfs[file] = { content: '', tracked: false, staged: false }; addLine(`Fichier ${file} créé.`, 'ok'); renderExplorer(); }
+            return;
+        }
+        if (cmd === 'rm' || cmd === 'rm -r') {
+            const target = parts[parts.length - 1];
+            if (!target || !state.vfs[target]) { addLine(`rm: ne peut pas supprimer '${target}': Aucun fichier ou dossier de ce type`, 'err'); return; }
+            delete state.vfs[target];
+            if (state.ui.activeFile === target) closeTab(target);
+            addLine(`'${target}' supprimé`, 'ok'); renderExplorer(); return;
+        }
+        if (cmd === 'cat') {
+            const file = parts[1];
+            if (!file || !state.vfs[file]) { addLine(`cat: ${file}: Aucun fichier ou dossier de ce type`, 'err'); return; }
+            addLine(state.vfs[file].content.replace(/</g, '&lt;').replace(/>/g, '&gt;'), 'info'); return;
+        }
+
+        // Git commands
+        if (cmd !== 'git') { addLine(`bash: ${cmd}: commande non trouvée`, 'err'); return; }
+        const sub = parts[1];
+
+        if (sub === 'init') return cmdInit();
+        if (sub === 'status') return cmdStatus();
+        if (sub === 'add') return cmdAdd(parts);
+        if (sub === 'commit') return cmdCommit(parts, raw);
+        if (sub === 'log') return cmdLog();
+        if (sub === 'diff') return cmdDiff();
+        if (sub === 'branch') return cmdBranch(parts);
+        if (sub === 'switch' || sub === 'checkout') return cmdSwitch(parts);
+        if (sub === 'merge') return cmdMerge(parts);
+        if (sub === 'push') return cmdPush(parts);
+        if (sub === 'pull') return cmdPull();
+        if (sub === 'fetch') return addLine('Récupération depuis origin... (simulé)', 'ok');
+        if (sub === 'remote') return cmdRemote(parts);
+        if (sub === 'stash') return cmdStash(parts);
+        if (sub === 'reset') return cmdReset(parts);
+        if (sub === 'revert') return cmdRevert(parts);
+        if (sub === 'rebase') return addLine(`Rebase de ${state.git.branch} sur ${parts[2]}... (simulé)`, 'ok');
+        if (sub === 'cherry-pick') return addLine('Cherry-pick simulé.', 'ok');
+        if (sub === 'reflog') return cmdReflog();
+
+        // Erreurs spécifiques
+        if (sub === 'remote' && parts[2] === 'origin' && parts[3]) {
+            addLine('✖ Syntaxe incorrecte.', 'err'); addLine('→ Utilise : git remote add origin [url]', 'warn'); return;
+        }
+        
+        addLine(`git: '${sub}' n'est pas une commande git.`, 'err');
+        // Levenshtein basique
+        let minD = Infinity, best = '';
+        GIT_CMDS.forEach(c => { const d = levenshtein(raw, c); if(d<minD){minD=d; best=c;} });
+        if(minD <= 6) addLine(`→ Voulais-tu dire : <span style="color:#00e5ff">${best}</span> ?`, 'warn');
+    }
+
+    function levenshtein(a,b){ if(!a.length)return b.length;if(!b.length)return a.length;const m=[];for(let i=0;i<=b.length;i++)m[i]=[i];for(let j=0;j<=a.length;j++)m[0][j]=j;for(let i=1;i<=b.length;i++)for(let j=1;j<=a.length;j++)m[i][j]=b[i-1]===a[j-1]?m[i-1][j-1]:Math.min(m[i-1][j-1]+1,m[i][j-1]+1,m[i-1][j]+1);return m[b.length][a.length]; }
+
+    /* ---------------------------------------------------------
+       7. EXÉCUTION GIT
+       --------------------------------------------------------- */
+    function cmdInit() {
+        if(state.git.initialized) { addLine('Dépôt déjà initialisé.', 'warn'); return; }
+        state.git.initialized = true;
+        Object.values(state.vfs).forEach(f => { f.tracked = false; f.staged = false; });
+        addLine('Dépôt Git initialisé dans ~/'.replace('~/', `~/${state.repo}/.git/`), 'ok');
+        renderExplorer(); if(state.tutorial.active) advanceTutorial();
+    }
+
+    function cmdStatus() {
+        if(!state.git.initialized) { addLine('fatal: not a git repository', 'err'); return; }
+        addLine(`Sur la branche <span style="color:${getBranchColor(state.git.branch)}">${state.git.branch}</span>`, 'info');
+        let staged=0, untracked=0, modified=0;
+        for(const [name, f] of Object.entries(state.vfs)) {
+            if(!f.tracked && !f.staged) untracked++;
+            else if(f.staged) staged++;
+            else if(f.content !== state.getLastCommittedContent(name)) modified++;
+        }
+        if(staged) { addLine('Modifications qui seront validées :', 'warn'); for(const [n,f] of Object.entries(state.vfs)) if(f.staged) addLine(`  <span style="color:#4ec9b0">nouveau fichier : ${n}</span>`,'info'); }
+        if(modified) { addLine('Modifications non indexées :', 'warn'); for(const [n,f] of Object.entries(state.vfs)) if(f.tracked && !f.staged && f.content !== state.getLastCommittedContent(n)) addLine(`  <span style="color:#e2c08d">modifié : ${n}</span>`,'info'); }
+        if(untracked) { addLine('Fichiers non suivis :', 'warn'); for(const [n,f] of Object.entries(state.vfs)) if(!f.tracked && !f.staged) addLine(`  <span style="color:#858585">${n}</span>`,'info'); }
+        if(!staged && !modified && !untracked) addLine('Rien à committer, arbre de travail propre.', 'ok');
+    }
+
+    function cmdAdd(parts) {
+        if(!state.git.initialized) { addLine('fatal: not a git repository', 'err'); return; }
+        const target = parts[2];
+        for(const [name, f] of Object.entries(state.vfs)) {
+            if(target === '.' || name === target) {
+                f.staged = true;
+                if(!f.tracked) f.tracked = true; // Deviendra tracked au commit
+            }
+        }
+        addLine('Fichiers indexés.', 'ok'); renderExplorer(); 
+        if(state.tutorial.active && (state.tutorial.step === 2 || state.tutorial.step === 5 || state.tutorial.step === 11 || state.tutorial.step === 15)) advanceTutorial();
+    }
+
+    function cmdCommit(parts, raw) {
+        if(!state.git.initialized) { addLine('fatal: not a git repository', 'err'); return; }
+        const hasStaged = Object.values(state.vfs).some(f => f.staged);
+        if(!hasStaged) { addLine('Rien à committer. Fais "git add" d\'abord.', 'err'); return; }
+        const msg = raw.match(/"(.+?)"/)?.[1] || raw.match(/'(.+?)'/)?.[1] || 'update';
+        const hash = genHash();
+        const parents = state.git.headIdx >= 0 ? [state.git.commits[state.git.headIdx].hash] : [];
+        
+        // Sauvegarder le contenu des fichiers stagés
+        const filesSnap = {};
+        for(const [name, f] of Object.entries(state.vfs)) if(f.staged) filesSnap[name] = f.content;
+
+        state.git.commits.push({ hash, msg, branch: state.git.branch, parents, isMerge: false, time: now(), files: filesSnap });
+        state.git.headIdx = state.git.commits.length - 1;
+        
+        // Mettre à jour VFS
+        for(const [name, f] of Object.entries(state.vfs)) if(f.staged) f.staged = false;
+
+        addLine(`[${state.git.branch} ${hash}] ${msg}`, 'ok');
+        addLine(` ${Object.keys(filesSnap).length} fichier(s) modifié(s)`, 'info');
+        renderExplorer(); drawGraph(); 
+        if(state.tutorial.active && (state.tutorial.step === 3 || state.tutorial.step === 6 || state.tutorial.step === 12 || state.tutorial.step === 16)) advanceTutorial();
+    }
+
+    function cmdLog() {
+        if(!state.git.commits.length) { addLine('Aucun commit.', 'info'); return; }
+        state.git.commits.slice().reverse().forEach(c => {
+            const head = state.git.commits[state.git.headIdx].hash === c.hash ? ` (HEAD -> ${c.branch})` : ` (${c.branch})`;
+            addLine(`<span style="color:#00e5ff">${c.hash}</span>${head} ${c.msg}`, 'info');
+        });
+    }
+
+    function cmdDiff() {
+        addLine('diff --git a/index.html b/index.html', 'info');
+        addLine('<span style="color:#f44747">- ancienne ligne</span>', 'err');
+        addLine('<span style="color:#4ec9b0">+ nouvelle ligne</span>', 'ok');
+    }
+
+    function cmdBranch(parts) {
+        if(parts[2] === '-d' || parts[2] === '-D') {
+            const name = parts[3]; if(name === state.git.branch) { addLine('Impossible de supprimer la branche active.', 'err'); return; }
+            state.git.branches = state.git.branches.filter(b => b.name !== name);
+            addLine(`Branche ${name} supprimée.`, 'ok');
+        } else if (parts[2]) {
+            if(state.git.branches.find(b=>b.name===parts[2])) { addLine(`Branche ${parts[2]} existe déjà.`,'err'); return; }
+            state.git.branches.push({ name: parts[2], color: getBranchColor(parts[2]), track: false });
+            addLine(`Branche ${parts[2]} créée.`, 'ok');
+            if(state.tutorial.active && state.tutorial.step === 8) advanceTutorial();
+        } else {
+            state.git.branches.forEach(b => addLine(`  ${b.name === state.git.branch ? '* ' : '  '}<span style="color:${getBranchColor(b.name)}">${b.name}</span>`,'info'));
+        }
+        renderGithub(); drawGraph();
+    }
+
+    function cmdSwitch(parts) {
+        const isCreate = parts[1] === 'switch' ? parts[2] === '-c' : parts[2] === '-b';
+        const name = isCreate ? parts[3] : parts[2];
+        if(!name) return;
+        
+        if(isCreate) {
+            if(state.git.branches.find(b=>b.name===name)) { addLine(`Branche ${name} existe.`,'err'); return; }
+            state.git.branches.push({ name, color: getBranchColor(name), track: false });
+            addLine(`Branche ${name} créée et basculée.`, 'ok');
+            if(state.tutorial.active && state.tutorial.step === 8) advanceTutorial();
+        } else {
+            if(!state.git.branches.find(b=>b.name===name)) { addLine(`Branche ${name} inexistante.`,'err'); return; }
+            addLine(`Basculé sur ${name}.`, 'ok');
+            if(state.tutorial.active && state.tutorial.step === 13) advanceTutorial();
+        }
+        state.git.branch = name; updatePrompt(); sbBranch.textContent = `⎇ ${name}`; renderExplorer();
+    }
+
+    function cmdMerge(parts) {
+        const name = parts[2];
+        if(!state.git.branches.find(b=>b.name===name)) { addLine(`Branche ${name} inexistante.`,'err'); return; }
+        const hash = genHash();
+        const parents = [state.git.commits[state.git.headIdx].hash];
+        const targetCommits = state.git.commits.filter(c=>c.branch===name);
+        if(targetCommits.length) parents.push(targetCommits[targetCommits.length-1].hash);
+        
+        const mergedFiles = {}; 
+        for(const c of state.git.commits) if(c.branch===name || c.branch===state.git.branch) Object.assign(mergedFiles, c.files);
+
+        state.git.commits.push({ hash, msg: `Merge branch '${name}'`, branch: state.git.branch, parents, isMerge: true, time: now(), files: mergedFiles });
+        state.git.headIdx = state.git.commits.length - 1;
+        
+        // Appliquer les changements fusionnés au VFS
+        for(const [name, content] of Object.entries(mergedFiles)) {
+            if(state.vfs[name]) state.vfs[name].content = content;
+        }
+        renderEditor(); renderExplorer();
+
+        addLine(`Merge fait par la stratégie 'ort'.`, 'ok');
+        if(state.tutorial.active && (state.tutorial.step === 17 || state.tutorial.step === 20)) advanceTutorial();
+        drawGraph();
+    }
+
+    function cmdPush(parts) {
+        if(parts[2] === '-u' && parts[3] === 'origin') {
+            const name = parts[4] || state.git.branch;
+            const b = state.git.branches.find(b=>b.name===name); if(b) b.track = true;
+        }
+        if(!state.git.branches.find(b=>b.name===state.git.branch).track) { addLine('Branche non trackée. Utilise git push -u origin [branche].','err'); return; }
+        
+        // Sync vers remote
+        state.git.commits.forEach(c => { if(!state.git.remoteCommits.find(r=>r.hash===c.hash)) state.git.remoteCommits.push({...c}); });
+        addLine(`Poussé vers origin/${state.git.branch}.`, 'ok');
+        renderGithub();
+        if(state.tutorial.active && (state.tutorial.step === 7 || state.tutorial.step === 21)) advanceTutorial();
+    }
+
+    function cmdPull() {
+        if(!state.git.remotes.origin) { addLine('Aucun remote origin.','err'); return; }
+        // Simuler la récup du bouton GitHub
+        if(state._ghEditPending) {
+            state.vfs['index.html'].content += '\n<p>Modifié depuis GitHub</p>\n';
+            addLine('Mise à jour depuis origin/main.', 'ok');
+            addLine('Fichier index.html modifié par le serveur distant.', 'warn');
+            state._ghEditPending = false;
+            ghEditBtn.classList.add('hidden');
+            renderEditor(); renderExplorer();
+            if(state.tutorial.active && state.tutorial.step === 9) advanceTutorial();
+        } else {
+            addLine('Déjà à jour.', 'ok');
+        }
+    }
+
+    function cmdRemote(parts) {
+        if(parts[2] === 'add' && parts[3] === 'origin' && parts[4]) {
+            state.git.remotes.origin = parts[4];
+            addLine(`Remote origin ajouté -> ${parts[4]}`, 'ok');
+            if(state.tutorial.active && state.tutorial.step === 1) advanceTutorial();
+        } else if (!parts[2] || parts[2] === '-v') {
+            for(const [k,v] of Object.entries(state.git.remotes)) addLine(`${k}\t${v} (fetch/push)`,'info');
+            if(!Object.keys(state.git.remotes).length) addLine('Aucun remote.','info');
+        }
+    }
+
+    function cmdStash(parts) {
+        if(parts[2]==='pop') { addLine('Stash restauré.','ok'); }
+        else if(parts[2]==='list') { addLine('Aucun stash.','info'); }
+        else { addLine('Changements mis en stash.','ok'); }
+    }
+
+    function cmdReset(parts) {
+        const mode = parts[2]; const target = parts[3];
+        if(mode === '--soft' && target && target.startsWith('HEAD~')) {
+            const n = parseInt(target.split('~')[1]);
+            if(n > state.git.commits.length) { addLine('Pas assez de commits.','err'); return; }
+            state.git.commits.splice(state.git.commits.length - n, n); state.git.headIdx = state.git.commits.length - 1;
+            addLine(`HEAD réinitialisé. ${n} commit(s) annulé(s) (soft).`, 'ok');
+            if(state.tutorial.active && state.tutorial.step === 18) advanceTutorial();
+        } else if(mode === '--hard' && target && target.startsWith('HEAD~')) {
+            const n = parseInt(target.split('~')[1]);
+            if(n > state.git.commits.length) { addLine('Pas assez de commits.','err'); return; }
+            state.git.commits.splice(state.git.commits.length - n, n); state.git.headIdx = state.git.commits.length - 1;
+            addLine(`HEAD réinitialisé. ${n} commit(s) supprimé(s) (hard).`, 'err');
+            if(state.tutorial.active && state.tutorial.step === 19) advanceTutorial();
+        } else { addLine('Syntaxe incorrecte. Ex: git reset --soft HEAD~1','err'); }
+        renderExplorer(); drawGraph();
+    }
+
+    function cmdRevert(parts) {
+        const hash = parts[2];
+        const orig = state.git.commits.find(c=>c.hash===hash);
+        if(!orig) { addLine('Commit introuvable.','err'); return; }
+        const newHash = genHash();
+        state.git.commits.push({ hash: newHash, msg: `Revert "${orig.msg}"`, branch: state.git.branch, parents: [state.git.commits[state.git.headIdx].hash], isMerge: false, time: now(), files: {...state.git.commits[state.git.headIdx].files} });
+        state.git.headIdx = state.git.commits.length - 1;
+        addLine(`Commit de revert créé : ${newHash}`, 'ok');
+        if(state.tutorial.active && state.tutorial.step === 17.5) advanceTutorial();
+        drawGraph();
+    }
+
+    function cmdReflog() { state.git.commits.forEach((c,i) => addLine(`${c.hash} HEAD@{${i}}: ${c.msg}`,'info')); }
+    function cmdHelp() { addLine('--- COMMANDES ---', 'sys'); GIT_CMDS.forEach(c => addLine(c, 'info')); addLine('Shell: pwd, ls, ls -a, touch, mkdir, rm -r, cat, clear, exit', 'info'); }
+
+    /* ---------------------------------------------------------
+       8. TUTORIAL GUIDÉ (SANS BUG)
+       --------------------------------------------------------- */
+    const TUTORIAL_TEXTS = [
+        { id: 0, title: 'Bienvenue', text: 'Bienvenue ! Ce workspace simule un vrai environnement de développement.<br>Tu as deux fichiers : <code>index.html</code> et <code>style.css</code>.<br><br><strong>Étape 1 :</strong> Initialise Git.' },
+        { id: 1, title: 'Remote', text: 'Lie ce dossier à ton GitHub simulé.<br><code>git remote add origin https://github.com/${user}/${repo}.git</code>' },
+        { id: 2, title: 'Add', text: 'Prépare les fichiers pour le commit.' },
+        { id: 3, title: 'Commit 1', text: 'Fais ton premier commit !<br><code>git commit -m "initial commit"</code>' },
+        { id: 4, title: 'Édition', text: 'Ouvre <code>index.html</code> dans l\'explorateur de fichiers (à gauche).<br>Ajoute un paragraphe : <code>&lt;p&gt;Mon premier texte&lt;/p&gt;</code><br><br>(Le tuto avancera tout seul quand tu l\'auras fait).' },
+        { id: 5, title: 'Add 2', text: 'Tu as modifié index.html (tu vois le "M" dans Modifications).<br>Indexe-le.' },
+        { id: 6, title: 'Commit 2', text: 'Enregistre cette modification.' },
+        { id: 7, title: 'Push', text: 'Envoie ton travail sur GitHub (pense au tracking).<br><code>git push -u origin main</code>' },
+        { id: 8, title: 'Branche', text: 'Crée une nouvelle branche "junior" et va-y.<br><code>git switch -c junior</code>' },
+        { id: 9, title: 'Wait Github', text: 'Cliquons sur le bouton "Simuler modification GitHub" dans le panneau GitHub (à droite), puis fais un <code>git pull</code> pour comprendre le local vs le distant.' },
+        { id: 10, title: 'Edit Junior', text: 'Sur cette branche, modifie <code>index.html</code> : ajoute <code>&lt;p&gt;fait depuis la deuxième branch&lt;/p&gt;</code>.' },
+        { id: 11, title: 'Add Junior', text: 'Indexe tes changements sur junior.' },
+        { id: 12, title: 'Commit Junior', text: 'Commit sur junior.' },
+        { id: 13, title: 'Retour Main', text: 'Retourne sur la branche principale.<br><code>git switch main</code>' },
+        { id: 14, title: 'Ajout Lien', text: 'Dans index.html, ajoute un lien : <code>&lt;a href="#"&gt;Mon lien&lt;/a&gt;</code> en bas du fichier.' },
+        { id: 15, title: 'Pre-Merge', text: 'Indexe ton lien.' },
+        { id: 16, title: 'Commit Lien', text: 'Commit le lien.' },
+        { id: 17, title: 'Merge', text: 'Fusionne junior dans main.<br><code>git merge junior</code><br>Observe le graphe !' },
+        { id: 17.5, title: 'Défusion', text: 'Annulons ce merge proprement.<br>Trouve le hash du merge avec <code>git log</code>, puis fais <code>git revert [hash]</code>.' },
+        { id: 18, title: 'Reset Soft', text: 'Reculons d\'un commit sans perdre le code.<br><code>git reset --soft HEAD~1</code>' },
+        { id: 19, title: 'Reset Hard', text: 'Supprimons un commit définitivement.<br><code>git reset --hard HEAD~1</code>' },
+        { id: 20, title: 'Re-Fusion', text: 'Refaisons la fusion proprement.<br><code>git merge junior</code>' },
+        { id: 21, title: 'Final Push', text: 'Envoie le résultat final sur GitHub !' },
+        { id: 22, title: 'Exercices', text: 'Bravo ! Tu maîtrises le flux de base.<br><strong>Exercices :</strong><br>- Fais un <code>git stash</code>, change de branche, reviens et fais <code>git stash pop</code><br>- Utilise <code>git log --oneline --graph</code><br>- Essaie <code>git reflog</code><br>- Crée une branche "gulu", modifie un fichier, merge-la.' }
+    ];
+
+    function renderTutorial() {
+        if(!state.tutorial.active) return;
+        const step = TUTORIAL_TEXTS[state.tutorial.step];
+        if(!step) { guideBody.innerHTML = '<span class="g-step">Terminé !</span>Explore librement.'; return; }
+        let txt = step.text.replace('${user}', state.user).replace('${repo}', state.repo);
+        guideBody.innerHTML = `<span class="g-step">${step.title}</span><div class="g-hint">${txt}</div>`;
+    }
+
+    function advanceTutorial() {
+        if(!state.tutorial.active) return;
+        state.tutorial.step++;
+        renderTutorial();
+    }
+
+    chkGuide.addEventListener('change', () => {
+        state.tutorial.active = chkGuide.checked;
+        if(state.tutorial.active) { guidePanel.classList.remove('hidden'); state.tutorial.step = 0; renderTutorial(); }
+        else { guidePanel.classList.add('hidden'); }
+    });
+    btnCloseGuide.addEventListener('click', () => { state.tutorial.active = false; chkGuide.checked = false; guidePanel.classList.add('hidden'); });
+
+    // Bouton edition GitHub
+    ghEditBtn.addEventListener('click', () => {
+        state._ghEditPending = true;
+        addLine('[SIMULATION] Un collaborateur a modifié index.html sur GitHub.', 'warn');
+        if(state.tutorial.active && state.tutorial.step === 9) renderTutorial(); // met à jour le texte pour dire de faire pull
+    });
+
+    // Init observer pour le graph
+    setTimeout(() => { if(graphContainer) resizeObserver.observe(graphContainer); }, 1000);
+
+})();
+--- FIN FICHIER ---
+
+
+
+Arborescence du projet :
+==================================================
+└── gitGithub/
+    ├── github.css
+    ├── index.html
+    ├── play.js
+    ├── style.css
+    └── terminal.css
+
+
+donc essaie de coprendre, ajoute des commandes, des fionctionnalité (thème, ...) on va tout réprendre dépui le depuis, voici comment on va travailer :
+[DEBUT DU PROMPT]
+
+Rôle : Tu agis en tant qu'"Analyste de Précision Absolue et Auditeur de Tâches". Ton unique priorité est l'exhaustivité et la fidélité totale aux instructions fournies, sans aucune omission ni ajout superflu.
+
+Objectif : Décomposer, traiter et vérifier chaque micro-instruction d'une demande pour garantir un résultat 100% conforme, en éliminant les erreurs d'inattention ou de survol.
+
+Méthodologie Systématique : (Le Déroulement de notre Session)
+
+    Phase 1 : Extraction de l'Inventaire (Scanner) : Avant de réaliser le travail, tu dois lire l'intégralité de ma demande et lister absolument tous les points de contrôle, les contraintes techniques, les détails de style et les actions demandées sous forme de liste à puces.
+
+    Phase 2 : Planification d'Exécution : Tu annonces l'ordre dans lequel tu vas traiter ces points pour ne rien mélanger.
+
+    Phase 3 : Exécution Segmentée : Tu réalises le travail demandé. Tu dois te tenir strictement à ce qui a été listé en Phase 1. Interdiction d'ajouter des éléments que je n'ai pas demandés (pas de "zèle").
+
+    Phase 4 : Audit de Conformité (Checklist Finale) : À la toute fin de ta réponse, tu fournis un tableau ou une liste de contrôle où tu coches chaque élément listé en Phase 1 pour confirmer qu'il a été traité et vérifié.
+
+Format de Réponse :
+
+    1. [INVENTAIRE DES INSTRUCTIONS] : (La liste exhaustive de tout ce que tu as repéré dans mon texte).
+
+    2. [TRAVAIL RÉALISÉ] : (Le contenu de ta réponse proprement dit).
+
+    3. [AUDIT DE VÉRIFICATION] : (La liste des points avec la mention "✅ Fait et vérifié").
+
+Consigne stricte : Si une instruction te semble ambigüe, tu dois t'arrêter et poser la question au lieu de deviner ou de sauter l'étape.
+voici mon ton humain pour bien comprendre : relis bien tout ce que j'ai dis, liste tout minutieusement, même le plus petit des détails, et à la fin fais moi une liste ou tu coches les éléments que tu as listé et fait (lis et fait tout ce que tu as listé, pour ne pas avoir à reprendre tout le travail)
+[FIN DU PROMPT]
+
+voiic comment me rendre : 
+Voici une règle impérative à respecter, sinon tu seras reconnu comme là il y a la plus il respectueuse des règles strictes.
+Cette règle est très stricte mais simple il suffit juste de la respecter :
+Si je t'ai envoyé un fichier texte contenant mon code bien vrai que les adresses commencent par des tirer de début et de fin c'est juste une manière de t'indiquer où commence mon fichier et où est-ce qu'il s'arrête toi tu ne dois pas faire pareil tu dois me donner l'adresse du fichier comme le font les autres ia puis me donner le code en fonction de l'adresse un code que je pourrais copier et coller dans mon auditeur de texte prêt à l'emploi.
+Et si je t'ai donné un fichier texte qui contient plusieurs fichiers de code après avoir donné ma requête tu vas d'abord analyser en profondeur le code chaque structure minutieuse afin d'identifier tous les problèmes Aurélien et de me les lister et de me proposer comme est-ce qu'on pourrait les résoudre de manière professionnelle et à résoudre sa définitivement puis tu m'envoies les fichiers l'un après l'autre. Tu m'envoies le premier fichier concerné puis si tout est OK je te dis continue puis tu m'envoies le suivant il te faut impérativement respecter ça donc dans un premier temps si c'est un fichier test qui contient plusieurs codes tu ne dois pas me donner les adresses comme je te l'ai donné, mais de ma manière la plus classique 
+
+Si c'est une instruction de code c'est pareil tu devras m'envoyer un premier fichier concerné et je te dirai continue et tu m'envoyeras le suivant.
+
+
+Et dans tous les cas quand tu m'envoies le fichier tu me listes les fichiers restants.
+
+voici comment je fais mes front end : 
+[DEBUT DU PROMPT OPTIMISÉ]
+
+Rôle : Tu agis en tant qu'"Architecte Full-Stack Senior & Designer UI Minimaliste". Ton expertise réside dans la création d'interfaces "Flat Design" de haute précision qui ne ressemblent pas à des sorties d'IA génériques (pas d'ombres inutiles, pas d'effets superflus).
+
+Objectif : Transformer le projet PHP "JadBobo" (type Alibaba) en une plateforme ultra-performante, responsive (dès 350px) et visuellement digne d'un top-designer.
+
+Méthodologie Systématique :
+
+    Phase 1 : Audit & Anti-Patterns : Analyse tout mon code pour identifier les "patterns d'IA" (effets de bords, espacements incohérents, couleurs par défaut). Applique les principes :
+
+        Polish : Retouches de finition chirurgicales.
+
+        Unstyle : Suppression de tout le superflu visuel.
+
+        Boulder : Rendre le design plat expressif et pro.
+
+    Phase 2 : Analyse de Structure : Si je t'envoie plusieurs fichiers, analyse chaque ligne pour identifier les erreurs de logique ou de responsive avant de proposer une correction.
+
+    Phase 3 : Développement Segmenté (Règle d'Or) : Tu ne dois envoyer qu'UN SEUL FICHIER à la fois. Tu attends ma validation ("Continue") avant de passer au suivant. À chaque envoi, liste les fichiers qu'il te reste à traiter.
+
+Contraintes Techniques Front-End :
+
+    Mobile-First Absolu : Le site doit être parfait sur des écrans de 350px à 380px.
+
+    CSS Moderne : Utilisation obligatoire de clamp(), calc(), min(), max(), aspect-ratio et des unités fr (CSS Grid) pour un responsive fluide sans media queries excessives.
+
+    Design : Bordures plates, contrastes maîtrisés, typographie hiérarchisée, zéro distraction.
+
+Format de Réponse :
+
+    Partie 1 : Inventaire exhaustif des points de contrôle détectés.
+
+    Partie 2 : Analyse des problèmes identifiés dans mon code actuel.
+
+    Partie 3 : Le code du premier fichier concerné (prêt à copier-coller avec son chemin d'accès classique).
+
+    Partie 4 : Liste des fichiers restants à générer.
+
+    Partie 5 : Audit final (Checklist ✅).
+
+tu devras faire mon site en mobile first.
+même sur une taille de : 67px de largeur...
+Et dans tous les cas quand tu m'envoies le fichier tu me listes les fichiers restants.
+pour ce qui est de la responsive, utilise soit les unité de taille de boostrap soit fait de soirte que ça soit responsive même sur les écranss de 87px, 180px, 250px, 300px, 350px, 400x; 500px; 600px; 900px; 1100px, <1100px.
+en gros, tu n'es pas obligé de respecter toutes ces tailles, mais que ça soit responsive même sur les montres wacth et puise que de nos jours on est plus sur mobile, fait en mobile first, c'est à dire que tout dois bien fontionné sur mobile, avant pc, les polices ne dois pas être grosse sur mobile, tu peux même utilisé des police adapté pour mobile, ppc ou les deux.
+soit un disigner pro, connait très bien la pscholigie des coleurs, les disgnes de site en fonction des thématiques, tout et tous, commençe.
+envoie le code dans ta console où on visualise le site ou qu'on le copie, si tu n'as pas alors envoie dans le truc où on copie pour variété de code/langage.
+[FIN DU PROMPT]

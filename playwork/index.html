@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Playground — Simulateur Interactif</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="play.css">
+</head>
+<body>
+
+    <!-- Onboarding Modal -->
+    <div id="onboarding-overlay">
+        <div id="onboarding-box">
+            <div class="onb-header">
+                <span class="onb-logo">Git<span>Play</span></span>
+                <span class="onb-tag">CONFIGURATION INITIALE</span>
+            </div>
+            <p class="onb-desc">Avant de commencer, définis l'identité de ton dépôt distant simulé. Nous supposerons que tu as déjà créé les fichiers <code>index.html</code> et <code>style.css</code> sur ta machine.</p>
+            
+            <div class="onb-field">
+                <label for="inp-user">Nom d'utilisateur GitHub</label>
+                <input type="text" id="inp-user" placeholder="ex: jadBoboM" autocomplete="off" spellcheck="false">
+            </div>
+            
+            <div class="onb-field">
+                <label for="inp-repo">Nom du dépôt (repo)</label>
+                <input type="text" id="inp-repo" placeholder="ex: mon-projet-v2" autocomplete="off" spellcheck="false">
+            </div>
+
+            <button id="btn-start" disabled>Lancer l'environnement</button>
+            <p class="onb-error" id="onb-error"></p>
+        </div>
+    </div>
+
+    <!-- Guide / Accompagnement Panel (flottant) -->
+    <div id="guide-panel" class="hidden">
+        <div class="guide-head">
+            <span class="guide-dot active"></span>
+            <span>Mode Accompagnement</span>
+            <button id="btn-close-guide" title="Arrêter l'accompagnement">✕</button>
+        </div>
+        <div class="guide-body" id="guide-body">
+            <!-- Le texte du guide s'injectera ici en JS -->
+        </div>
+    </div>
+
+    <!-- Toolbar -->
+    <header class="toolbar">
+        <div class="toolbar-left">
+            <span class="tb-logo">Git<span>Play</span></span>
+            <span class="tb-sep">|</span>
+            <span class="tb-repo" id="tb-repo">—</span>
+        </div>
+        <div class="toolbar-right">
+            <label class="toggle-guide" for="chk-guide">
+                <input type="checkbox" id="chk-guide">
+                <span class="toggle-slider"></span>
+                <span class="toggle-text">Accompagnement</span>
+            </label>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="playground-grid">
+        
+        <!-- Panneau 1 : Terminal -->
+        <section class="panel panel-terminal">
+            <div class="panel-bar">
+                <div class="p-dot r"></div>
+                <div class="p-dot y"></div>
+                <div class="p-dot g"></div>
+                <span class="p-title">TERMINAL</span>
+                <div class="p-actions">
+                    <button id="btn-clear-term" title="Effacer (clear)">Vider</button>
+                </div>
+            </div>
+            <div class="term-body" id="term-body">
+                <div class="term-history" id="term-history"></div>
+                <div class="term-input-row">
+                    <span class="term-prompt" id="term-prompt">~ $</span>
+                    <input type="text" id="term-input" autocomplete="off" spellcheck="false" disabled>
+                    <span class="term-suggest" id="term-suggest"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panneau 2 : Graph Git -->
+        <section class="panel panel-graph">
+            <div class="panel-bar">
+                <span class="p-title">GIT GRAPH</span>
+            </div>
+            <div class="graph-container" id="graph-container">
+                <canvas id="git-graph-canvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Panneau 3 : GitHub Simulé -->
+        <section class="panel panel-github">
+            <div class="panel-bar">
+                <div class="p-dot r"></div>
+                <div class="p-dot y"></div>
+                <div class="p-dot g"></div>
+                <span class="p-title" id="gh-title">GITHUB.COM</span>
+            </div>
+            
+            <!-- GitHub Header -->
+            <div class="gh-header">
+                <div class="gh-icon">⬢</div>
+                <div class="gh-meta">
+                    <span class="gh-user" id="gh-user">user</span> / <span class="gh-repo" id="gh-repo">repo</span>
+                    <span class="gh-badge">Public</span>
+                </div>
+            </div>
+
+            <!-- GitHub Tabs -->
+            <div class="gh-tabs">
+                <button class="gh-tab active" data-tab="code">Code</button>
+                <button class="gh-tab" data-tab="commits">Commits <span class="gh-count" id="gh-count-commit">0</span></button>
+                <button class="gh-tab" data-tab="branches">Branches <span class="gh-count" id="gh-count-branch">1</span></button>
+            </div>
+
+            <!-- GitHub Content -->
+            <div class="gh-content">
+                <!-- Tab Code -->
+                <div class="gh-tab-pane active" id="pane-code">
+                    <div class="gh-file-row head">
+                        <span>Fichier</span>
+                        <span>Statut</span>
+                    </div>
+                    <div id="gh-files">
+                        <div class="gh-file-row"><span class="gh-file-icon">📄</span> index.html <span class="gh-status clean">Clean</span></div>
+                        <div class="gh-file-row"><span class="gh-file-icon">🎨</span> style.css <span class="gh-status clean">Clean</span></div>
+                    </div>
+                </div>
+
+                <!-- Tab Commits -->
+                <div class="gh-tab-pane" id="pane-commits">
+                    <div id="gh-commits-list">
+                        <div class="gh-empty">Aucun commit poussé pour le moment.</div>
+                    </div>
+                </div>
+
+                <!-- Tab Branches -->
+                <div class="gh-tab-pane" id="pane-branches">
+                    <div id="gh-branches-list">
+                        <div class="gh-branch-row default"><span class="gh-branch-icon">⭐</span> main <span class="gh-def">Default</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="play.js"></script>
+</body>
+</html>

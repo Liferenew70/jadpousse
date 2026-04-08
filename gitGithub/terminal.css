@@ -1,0 +1,146 @@
+/* =========================================================
+   terminal.css — Styles spécifiques au panneau Terminal
+   ========================================================= */
+
+/* ===== WRAPPER & CORPS ===== */
+.terminal-wrap {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: var(--term-min);
+    overflow: hidden;
+    background: #060810; /* Plus profond que --bg pour l'effet terminal */
+}
+
+.terminal-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    background: #060810;
+}
+
+/* ===== ZONE DE SORTIE (Historique) ===== */
+.term-output {
+    flex: 1;
+    overflow-y: auto;
+    word-break: break-word;
+    margin-bottom: 6px;
+}
+
+/* ===== LIGNES DE TERMINAL ===== */
+.t-line {
+    margin-bottom: 2px;
+    animation: termLineIn 0.12s ease;
+}
+
+@keyframes termLineIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Types de lignes */
+.t-line.cmd  { color: var(--text); }
+.t-line.ok   { color: var(--green); }
+.t-line.err  { color: var(--red); }
+.t-line.warn { color: var(--yellow); }
+.t-line.info { color: var(--text-dim); }
+
+.t-line.sys {
+    color: var(--cyan);
+    font-size: var(--fs-xs);
+    opacity: 0.85;
+}
+
+.t-line.guide {
+    color: var(--cyan);
+    border-left: 2px solid rgba(0,229,255,0.3);
+    padding-left: 10px;
+    margin: 4px 0;
+}
+
+/* Code inline dans le terminal */
+.t-line code {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--cyan);
+    background: rgba(0,229,255,0.08);
+    padding: 0 4px;
+    border-radius: 2px;
+}
+
+
+/* ===== LIGNE D'ENTRÉE ===== */
+.term-input-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Prompt dynamique (ex: jadBoboM@main:~/mon-projet$) */
+.term-prompt {
+    color: var(--green);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-right: 6px;
+}
+
+/* Champ de saisie */
+#term-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-bright);
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    caret-color: var(--green);
+    padding: 0;
+}
+
+#term-input:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#term-input::selection {
+    background: rgba(0,255,136,0.18);
+    color: #fff;
+}
+
+
+/* ===== SUGGESTION (GHOST TEXT) ===== */
+#term-suggest {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--text-muted);
+    opacity: 0.25;
+    pointer-events: none;
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    white-space: pre;
+    padding: 0;
+}
+
+
+/* ===== RESPONSIVE MOBILE ===== */
+@media (max-width: 768px) {
+    .terminal-body {
+        padding: 6px 8px;
+    }
+    
+    .term-prompt {
+        font-size: var(--fs-xs);
+        margin-right: 4px;
+    }
+}
