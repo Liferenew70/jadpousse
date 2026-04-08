@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GitMaster — Cours Git Complet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">Git<span>Master</span></div>
+
+    <span class="nav-section">Fondamentaux</span>
+    <a href="#remote"   class="nav-link"><span class="nav-dot" style="background:var(--blue)"></span>Remote & Origin</a>
+    <a href="#clone"    class="nav-link"><span class="nav-dot" style="background:var(--green)"></span>Clone & Init</a>
+    <a href="#log"      class="nav-link"><span class="nav-dot" style="background:var(--green)"></span>Log & Status</a>
+
+    <span class="nav-section">Branches</span>
+    <a href="#branches" class="nav-link"><span class="nav-dot" style="background:var(--yellow)"></span>Branch & Switch</a>
+    <a href="#merge"    class="nav-link"><span class="nav-dot" style="background:var(--yellow)"></span>Merge & Fusion</a>
+    <a href="#unmerge"  class="nav-link"><span class="nav-dot" style="background:var(--yellow)"></span>Défusion / Undo</a>
+
+    <span class="nav-section">Corrections</span>
+    <a href="#reset"    class="nav-link"><span class="nav-dot" style="background:var(--red)"></span>Reset & Revert</a>
+    <a href="#stash"    class="nav-link"><span class="nav-dot" style="background:var(--red)"></span>Stash</a>
+    <a href="#advanced" class="nav-link"><span class="nav-dot" style="background:var(--red)"></span>Rebase & Cherry-pick</a>
+
+    <span class="nav-section">Scénarios</span>
+    <a href="#scenarios" class="nav-link"><span class="nav-dot" style="background:var(--purple)"></span>Exemples concrets</a>
+
+    <span class="nav-section">Entraînement</span>
+    <a href="#training" class="nav-link"><span class="nav-dot" style="background:var(--accent)"></span>✦ Terminal Training</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- MOBILE TOC -->
+    <div class="mobile-toc">
+      <a href="#remote">Remote</a>
+      <a href="#clone">Clone</a>
+      <a href="#log">Log</a>
+      <a href="#branches">Branches</a>
+      <a href="#merge">Merge</a>
+      <a href="#unmerge">Défusion</a>
+      <a href="#reset">Reset</a>
+      <a href="#stash">Stash</a>
+      <a href="#advanced">Rebase</a>
+      <a href="#scenarios">Scénarios</a>
+      <a href="#training">Training</a>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <span class="hero-tag">● COURS COMPLET</span>
+      <h1>Maîtrise <em>Git</em><br>de zéro à expert</h1>
+      <p>Remote, branches, merge, reset, rebase — tout ce qu'il faut savoir avec des exemples sur <code style="color:var(--purple);font-family:var(--mono)">main</code>, <code style="color:var(--yellow);font-family:var(--mono)">junior</code> et <code style="color:var(--accent4);font-family:var(--mono)">gulu</code>.</p>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SECTION 1 — REMOTE & ORIGIN
+    ══════════════════════════════════════ -->
+    <section class="section" id="remote">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Remote & Origin</h2>
+      </div>
+
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px">
+        Un <strong style="color:var(--text)">remote</strong> est un lien vers un dépôt Git hébergé en ligne (GitHub, GitLab…). <strong style="color:var(--text)">origin</strong> est juste le nom par défaut donné à ce lien quand tu clones ou lies un projet.
+      </p>
+
+      <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div><strong>Analogie :</strong> Si ton projet est un livre, le remote c'est la bibliothèque en ligne où tout le monde peut emprunter une copie. Origin, c'est le surnom que tu donnes à cette bibliothèque sur ton PC.</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Commande</th><th>Ce qu'elle fait</th></tr></thead>
+          <tbody>
+            <tr><td>git remote -v</td><td>Voir tous les remotes liés (fetch & push)</td></tr>
+            <tr><td>git remote add origin [url]</td><td>Lier ton dépôt local à GitHub</td></tr>
+            <tr><td>git remote remove origin</td><td>Supprimer le lien remote</td></tr>
+            <tr><td>git remote rename origin prod</td><td>Renommer origin en "prod"</td></tr>
+            <tr><td>git push -u origin main</td><td>Pusher ET mémoriser la branche distante</td></tr>
+            <tr><td>git fetch origin</td><td>Récupère les infos du remote SANS merger</td></tr>
+            <tr><td>git pull origin main</td><td>fetch + merge en une seule commande</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box warn">
+        <span class="info-box-icon">⚠️</span>
+        <div><strong>fetch vs pull :</strong> <code style="font-family:var(--mono);color:var(--yellow)">git fetch</code> télécharge mais ne touche pas ton code. <code style="font-family:var(--mono);color:var(--yellow)">git pull</code> télécharge ET fusionne automatiquement. Quand tu veux juste regarder ce qui a changé, utilise fetch.</div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+
+    <!-- ══════════════════════════════════════
+         SECTION 2 — CLONE & INIT
+    ══════════════════════════════════════ -->
+    <section class="section" id="clone">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Clone & Init</h2>
+      </div>
+
+      <div class="cmd-grid">
+        <div class="cmd-card c-green">
+          <div class="cmd-syntax">git init</div>
+          <h3>Initialiser un dépôt vide</h3>
+          <p>Crée un dossier <code style="font-family:var(--mono);color:var(--accent)">.git</code> dans ton projet. À faire une seule fois au départ dans un nouveau dossier.</p>
+        </div>
+        <div class="cmd-card c-green">
+          <div class="cmd-syntax">git clone [url]</div>
+          <h3>Cloner un projet existant</h3>
+          <p>Copie tout le projet depuis GitHub (historique + fichiers + branches) dans un nouveau dossier sur ton PC. Le remote "origin" est configuré automatiquement.</p>
+        </div>
+        <div class="cmd-card c-blue">
+          <div class="cmd-syntax">git clone [url] mon-dossier</div>
+          <h3>Cloner dans un dossier spécifique</h3>
+          <p>Identique à clone, mais le dossier créé s'appellera "mon-dossier" au lieu du nom du repo.</p>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <span class="line cmt"># Scénario : récupérer le projet JadBoboM</span>
+        <span class="line"><span class="cmd">git clone</span> <span class="str">https://github.com/moi/JadBoboM.git</span></span>
+        <span class="line info">Cloning into 'JadBoboM'...</span>
+        <span class="line info">remote: Enumerating objects: 432, done.</span>
+        <span class="line ok">✓ Dépôt cloné avec remote 'origin' configuré</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+
+    <!-- ══════════════════════════════════════
+         SECTION 3 — LOG & STATUS
+    ══════════════════════════════════════ -->
+    <section class="section" id="log">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>Log & Status</h2>
+      </div>
+
+      <div class="cmd-grid">
+        <div class="cmd-card c-green">
+          <div class="cmd-syntax">git status</div>
+          <h3>État des lieux complet</h3>
+          <p>Montre quels fichiers ont été modifiés, lesquels sont en attente de commit (staged), et s'il y a des fichiers non suivis.</p>
+        </div>
+        <div class="cmd-card c-green">
+          <div class="cmd-syntax">git log --oneline</div>
+          <h3>Historique compact</h3>
+          <p>Affiche chaque commit sur une seule ligne : <code style="font-family:var(--mono);color:var(--accent)">e225ad6 site terminé, reste responsive</code>. Le code à gauche est le hash du commit.</p>
+        </div>
+        <div class="cmd-card c-green">
+          <div class="cmd-syntax">git log --oneline --graph --all</div>
+          <h3>Arbre de toutes les branches</h3>
+          <p>Affiche un schéma ASCII de toutes les branches et leurs divergences. Très utile pour visualiser les fusions.</p>
+        </div>
+        <div class="cmd-card c-blue">
+          <div class="cmd-syntax">git diff</div>
+          <h3>Voir les changements ligne par ligne</h3>
+          <p>Affiche exactement ce qui a été ajouté (<span style="color:var(--green)">+</span>) ou supprimé (<span style="color:var(--red)">-</span>) depuis le dernier commit.</p>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <span class="line cmt"># Lire le log</span>
+        <span class="line"><span class="cmd">git log</span> --oneline -5</span>
+        <span class="line info">e225ad6 <span class="branch">(HEAD -> main)</span> site terminé, reste responsive</span>
+        <span class="line info">cb12f3a les prompts texte</span>
+        <span class="line info">e2a49d0 site terminé, reste responsive admin</span>
+        <span class="line info">7abc112 dasbord améliorer</span>
+        <span class="line info">76de3f0 footer header admin adapté au new css</span>
+        <span class="line"> </span>
+        <span class="line cmt"># Voir le log d'une branche spécifique</span>
+        <span class="line"><span class="cmd">git log</span> --oneline <span class="branch">junior</span></span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+
+    <!-- ══════════════════════════════════════
+         SECTION 4 — BRANCHES
+    ══════════════════════════════════════ -->
+    <section class="section" id="branches">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Branch, Switch & Checkout</h2>
+      </div>
+
+      <div class="level-badge yellow">🟡 NIVEAU INTERMÉDIAIRE</div>
+
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px">
+        Une branche est une <strong style="color:var(--text)">copie parallèle</strong> de ton projet. Tu travailles dessus sans toucher les autres branches. C'est comme avoir plusieurs sauvegardes d'un jeu vidéo en parallèle.
+      </p>
+
+      <div class="branch-visual">
+        <svg viewBox="0 0 680 160" xmlns="http://www.w3.org/2000/svg">
+          <!-- main line -->
+          <line x1="20" y1="80" x2="660" y2="80" stroke="#1e2330" stroke-width="2"/>
+          <!-- junior line -->
+          <line x1="200" y1="80" x2="200" y2="40" stroke="#1e2330" stroke-width="1.5" stroke-dasharray="4"/>
+          <line x1="200" y1="40" x2="500" y2="40" stroke="#ffcc00" stroke-width="2"/>
+          <!-- gulu line -->
+          <line x1="280" y1="80" x2="280" y2="130" stroke="#1e2330" stroke-width="1.5" stroke-dasharray="4"/>
+          <line x1="280" y1="130" x2="420" y2="130" stroke="#74b9ff" stroke-width="2"/>
+          <!-- merge gulu back -->
+          <line x1="420" y1="130" x2="440" y2="80" stroke="#74b9ff" stroke-width="1.5" stroke-dasharray="4"/>
+          <!-- merge junior back -->
+          <line x1="500" y1="40" x2="540" y2="80" stroke="#ffcc00" stroke-width="1.5" stroke-dasharray="4"/>
+
+          <!-- main commits -->
+          <circle cx="80"  cy="80" r="6" fill="#4fffb0"/>
+          <circle cx="200" cy="80" r="6" fill="#4fffb0"/>
+          <circle cx="280" cy="80" r="6" fill="#4fffb0"/>
+          <circle cx="440" cy="80" r="8" fill="#74b9ff" stroke="#0d0f14" stroke-width="2"/>
+          <circle cx="540" cy="80" r="8" fill="#ffcc00" stroke="#0d0f14" stroke-width="2"/>
+          <circle cx="620" cy="80" r="8" fill="#4fffb0" stroke="#0d0f14" stroke-width="2"/>
+
+          <!-- junior commits -->
+          <circle cx="300" cy="40" r="5" fill="#ffcc00"/>
+          <circle cx="400" cy="40" r="5" fill="#ffcc00"/>
+          <circle cx="500" cy="40" r="5" fill="#ffcc00"/>
+
+          <!-- gulu commits -->
+          <circle cx="340" cy="130" r="5" fill="#74b9ff"/>
+          <circle cx="420" cy="130" r="5" fill="#74b9ff"/>
+
+          <!-- labels -->
+          <text x="20"  y="100" fill="#4fffb0" font-family="monospace" font-size="11">main</text>
+          <text x="210" y="35"  fill="#ffcc00" font-family="monospace" font-size="11">junior</text>
+          <text x="290" y="148" fill="#74b9ff"  font-family="monospace" font-size="11">gulu</text>
+
+          <!-- HEAD -->
+          <text x="600" y="68" fill="#c678dd" font-family="monospace" font-size="10">HEAD</text>
+
+          <!-- merge labels -->
+          <text x="420" y="72" fill="#74b9ff"  font-family="monospace" font-size="9" text-anchor="middle">merge gulu</text>
+          <text x="540" y="72" fill="#ffcc00"  font-family="monospace" font-size="9" text-anchor="middle">merge junior</text>
+        </svg>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Commande</th><th>Ce qu'elle fait</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>git branch</td><td>Lister les branches locales</td><td>La branche active a un *</td></tr>
+            <tr><td>git branch -a</td><td>Lister branches locales + distantes</td><td>—</td></tr>
+            <tr><td>git branch junior</td><td>Créer la branche "junior"</td><td>Ne change pas de branche</td></tr>
+            <tr><td>git switch junior</td><td>Aller sur la branche "junior"</td><td>Nouvelle syntaxe (Git 2.23+)</td></tr>
+            <tr><td>git checkout junior</td><td>Aller sur la branche "junior"</td><td>Ancienne syntaxe (toujours valide)</td></tr>
+            <tr><td>git switch -c gulu</td><td>Créer ET aller sur "gulu"</td><td>Équivaut à checkout -b</td></tr>
+            <tr><td>git checkout -b gulu</td><td>Créer ET aller sur "gulu"</td><td>Ancienne syntaxe</td></tr>
+            <tr><td>git branch -d junior</td><td>Supprimer la branche "junior"</td><td>Seulement si mergée</td></tr>
+            <tr><td>git branch -D junior</td><td>Forcer la suppression</td><td>Même si non mergée ⚠️</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div><strong>switch vs checkout :</strong> Les deux font la même chose. <code style="font-family:var(--mono);color:var(--accent)">switch</code> est la nouvelle commande dédiée au changement de branche. <code style="font-family:var(--mono);color:var(--accent)">checkout</code> est l'ancienne qui faisait aussi d'autres choses (restaurer des fichiers, etc.). Préfère <code style="font-family:var(--mono);color:var(--accent)">switch</code> pour la clarté.</div>
+      </div>
+
+      <div class="code-block">
+        <span class="line cmt"># Créer et travailler sur la branche junior</span>
+        <span class="line"><span class="cmd">git switch</span> -c <span class="branch">junior</span></span>
+        <span class="line ok">Switched to a new branch 'junior'</span>
+        <span class="line"> </span>
+        <span class="line cmt"># Revenir sur main</span>
+        <span class="line"><span class="cmd">git switch</span> <span class="branch">main</span></span>
+        <span class="line"> </span>
+        <span class="line cmt"># Créer la branche gulu depuis main</span>
+        <span class="line"><span class="cmd">git switch</span> -c <span class="branch">gulu</span></span>
+        <span class="line ok">Switched to a new branch 'gulu'</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+
+    <!-- ══════════════════════════════════════
+         SECTION 5 — MERGE
+    ══════════════════════════════════════ -->
+    <section class="section" id="merge">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Merge — Fusionner les branches</h2>
+      </div>
+
+      <div class="level-badge yellow">🟡 NIVEAU INTERMÉDIAIRE</div>
+
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px">
+        Fusionner = importer le travail d'une branche dans une autre. Tu dois <strong style="color:var(--text)">être sur la branche qui reçoit</strong> les changements.
+      </p>
+
+      <div class="info-box tip">
+        <span class="info-box-icon">📌</span>
+        <div><strong>Règle d'or :</strong> Pour fusionner <code style="font-family:var(--mono);color:var(--yellow)">junior</code> dans <code style="font-family:var(--mono);color:var(--purple)">main</code> → tu vas sur <code style="font-family:var(--mono);color:var(--purple)">main</code>, puis tu dis "prend junior".</div>
+      </div>
+
+      <div class="code-block">
+        <span class="line cmt"># Fusionner la branche gulu dans main</span>
+        <span class="line"><span class="cmd">git switch</span> <span class="branch">main</span>        <span class="cmt"># 1. Aller sur main</span></span>
+        <span class="line"><span class="cmd">git merge</span> <span class="branch">gulu</span>          <span class="cmt"># 2. Importer gulu</span></span>
+        <span class="line ok">Merge made by the 'ort' strategy.</span>
+        <span class="line ok"> header.php | 12 +++---</span>
+        <span class="line"> </span>
+        <span class="line cmt"># Fusionner junior dans main</span>
+        <span class="line"><span class="cmd">git merge</span> <span class="branch">junior</span></span>
+        <span class="line ok">Updating cb12f3a..e225ad6</span>
+        <span class="line ok">Fast-forward</span>
+      </div>
+
+      <div class="info-box warn">
+        <span class="info-box-icon">⚠️</span>
+        <div><strong>Conflit de merge :</strong> Si deux branches ont modifié le même endroit du même fichier, Git ne sait pas lequel garder. Il marque le fichier avec des <code style="font-family:var(--mono);color:var(--yellow)">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code style="font-family:var(--mono);color:var(--yellow)">=======</code> / <code style="font-family:var(--mono);color:var(--yellow)">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. Tu dois choisir manuellement, puis faire <code style="font-family:var(--mono);color:var(--yellow)">git add</code> + <code style="font-family:var(--mono);color:var(--yellow)">git commit</code>.</div>
+      </div>
+
+      <div class="code-block">
+        <span class="line cmt"># Résoudre un conflit</span>
+        <span class="line"><span class="cmd">git status</span>             <span class="cmt"># voir les fichiers en conflit</span></span>
+        <span class="line cmt"># → Ouvrir le fichier, choisir la bonne version, supprimer les marqueurs</span>
+        <span class="line"><span class="cmd">git add</span> header.php    <span class="cmt"># marquer comme résolu</span></span>
+        <span class="line"><span class="cmd">git commit</span>            <span class="cmt"># finaliser le merge</span></span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+
+    <!-- ══════════════════════════════════════
+         SECTION 6 — DÉFUSION / UNDO MERGE
+    ══════════════════════════════════════ -->
+    <section class="section" id="unmerge">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>Défusion — Annuler un merge</h2>
+      </div>
+
+      <div class="level-badge red">🔴 NIVEAU EXPERT</div>
+
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px">
+        Il n'existe pas de "git unmerge". Selon la situation, tu utilises <strong style="color:var(--text)">reset</strong> (si pas encore pushé) ou <strong style="color:var(--text)">revert</strong> (si déjà pushé sur GitHub).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situation</th><th>Commande</th><th>Risque</th></tr></thead>
+          <tbody>
+            <tr><td>Merge pas encore pushé</td><td>git reset --hard ORIG_HEAD</td><td>⚠️ Perd les fichiers modifiés</td></tr>
+            <tr><td>Merge pas encore pushé (garder les fichiers)</td><td>git reset --soft ORIG_HEAD</td><td>✅ Sûr</td></tr>
+            <tr><td>Merge déjà pushé sur GitHub</td><td>git revert -m 1 [hash_merge]</td><td>✅ Propre</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-block">
+        <span class="line cmt"># OPTION 1 : Annuler un merge local immédiatement</span>
+        <span class="line"><span class="cmd">git reset</span> --hard ORIG_HEAD</span>
+        <span class="line ok">HEAD is now at e225ad6 site terminé</span>
+        <span class="line"> </span>
+        <span class="line cmt"># OPTION 2 : Merge déjà pushé → utiliser revert</span>
+        <span class="line"><span class="cmd">git log</span> --oneline -3        <span class="cmt"># trouver le hash du commit de merge</span></span>
+        <span class="line info">a1b2c3d Merge branch 'gulu' into main</span>
+        <span class="line"><span class="cmd">git revert</span> -m 1 a1b2c3d    <span class="cmt"># annule en créant un nouveau commit</span></span>
+      </div>
+
+      <div class="info-box alert">
+        <span class="info-box-icon">🚨</span>
+        <div><strong>ORIG_HEAD :</strong> Git mémorise automatiquement l'état AVANT un merge dans ORIG_HEAD. Il n'est disponible que juste après le merge. Si tu fais d'autres commits après, il faut utiliser le hash du commit précédant le merge.</div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+
+    <!-- ══════════════════════════════════════
+         SECTION 7 — RESET & REVERT
+    ══════════════════════════════════════ -->
+    <section class="section" id="reset">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>Reset & Revert — Revenir en arrière</h2>
+      </div>
+
+      <div class="level-badge red">🔴 NIVEAU EXPERT</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Commande</th><th>Commits annulés ?</th><th>Fichiers perdus ?</th><th>Usage</th></tr></thead>
+          <tbody>
+            <tr><td>git reset --soft HEAD~1</td><td>✅ Oui</td><td>❌ Non</td><td>Refaire le commit proprement</td></tr>
+            <tr><td>git reset --mixed HEAD~1</td><td>✅ Oui</td><td>Unstaged</td><td>Modifier le contenu avant de recommitter</td></tr>
+            <tr><td>git reset --hard HEAD~1</td><td>✅ Oui</td><td>✅ OUI ⚠️</td><td>Effacer complètement</td></tr>
+            <tr><td>git revert [hash]</td><td>Crée un commit inverse</td><td>❌ Non</td><td>Corriger sur GitHub sans réécrire l'histoire</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-block">
+        <span class="line cmt"># Annuler les 2 derniers commits SANS perdre les fichiers</span>
+        <span class="line"><span class="cmd">git reset</span> --soft HEAD~2</span>
+        <span class="line ok">✓ Commits annulés, fichiers toujours présents en staged</span>
+        <span class="line"> </span>
+        <span class="line cmt"># Revenir à un commit spécifique (destructif !)</span>
+        <span class="line"><span class="cmd">git log</span> --oneline -4</span>
+        <span class="line info">e225ad6 site terminé</span>
+        <span class="line info">cb12f3a les prompts texte   ← je veux revenir ICI</span>
+        <span class="line info">7abc112 dasbord améliorer</span>
+        <span class="line"><span class="cmd">git reset</span> --hard cb12f3a</span>
+        <span class="line ok">HEAD is now at cb12f3a</span>
+        <span class="line"> </span>
+        <span class="line cmt"># Créer un commit qui annule un ancien commit (safe)</span>
+        <span class="line"><span class="cmd">git revert</span> e225ad6</span>
+        <span class="line ok">Revert "site terminé"</span>
+      </div>
+
+      <div class="info-box warn">
+        <span class="info-box-icon">⚠️</span>
+        <div><strong>HEAD~1 vs hash :</strong> <code style="font-family:var(--mono);color:var(--yellow)">HEAD~1</code> = "un commit avant l'actuel", <code style="font-family:var(--mono);color:var(--yellow)">HEAD~3</code> = "3 commits avant". Tu peux aussi utiliser directement le hash : <code style="font-family:var(--mono);color:var(--yellow)">git reset --soft cb12f3a</code>.</div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+
+    <!-- ══════════════════════════════════════
+         SECTION 8 — STASH
+    ══════════════════════════════════════ -->
+    <section class="section" id="stash">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <h2>Stash — La remise temporaire</h2>
+      </div>
+
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px">
+        Tu as modifié des fichiers mais tu dois vite changer de branche sans faire de commit ? <strong style="color:var(--text)">Stash</strong> met tout en pause dans une "remise" et nettoie ton espace de travail.
+      </p>
+
+      <div class="cmd-grid">
+        <div class="cmd-card c-red">
+          <div class="cmd-syntax">git stash</div>
+          <h3>Mettre au garage</h3>
+          <p>Sauvegarde tous tes changements non commités et nettoie le répertoire de travail.</p>
+        </div>
+        <div class="cmd-card c-red">
+          <div class="cmd-syntax">git stash pop</div>
+          <h3>Ressortir du garage</h3>
+          <p>Réapplique le dernier stash et le supprime de la liste.</p>
+        </div>
+        <div class="cmd-card c-red">
+          <div class="cmd-syntax">git stash list</div>
+          <h3>Voir tous les stash</h3>
+          <p>Liste tous les stash : <code style="font-family:var(--mono);color:var(--accent)">stash@{0}</code>, <code style="font-family:var(--mono);color:var(--accent)">stash@{1}</code>…</p>
+        </div>
+        <div class="cmd-card c-red">
+          <div class="cmd-syntax">git stash apply stash@{1}</div>
+          <h3>Appliquer un stash précis</h3>
+          <p>Réapplique sans le supprimer de la liste.</p>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <span class="line cmt"># Scénario : tu travailles sur gulu, urgence sur main</span>
+        <span class="line cmt"># (tu as des fichiers modifiés non commités)</span>
+        <span class="line"><span class="cmd">git stash</span>              <span class="cmt"># met tout au garage</span></span>
+        <span class="line ok">Saved working directory and index state WIP on gulu</span>
+        <span class="line"><span class="cmd">git switch</span> <span class="branch">main</span>        <span class="cmt"># change de branche sans problème</span></span>
+        <span class="line cmt"># ... tu corriges l'urgence, tu commites ...</span>
+        <span class="line"><span class="cmd">git switch</span> <span class="branch">gulu</span>        <span class="cmt"># retour sur ta branche</span></span>
+        <span class="line"><span class="cmd">git stash pop</span>          <span class="cmt"># ressort tes changements</span></span>
+        <span class="line ok">✓ Changes restored</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+
+    <!-- ══════════════════════════════════════
+         SECTION 9 — REBASE & CHERRY-PICK
+    ══════════════════════════════════════ -->
+    <section class="section" id="advanced">
+      <div class="section-header">
+        <span class="section-num">09</span>
+        <h2>Rebase & Cherry-pick</h2>
+      </div>
+
+      <div class="level-badge red">🔴 NIVEAU EXPERT</div>
+
+      <div class="cmd-card c-purple" style="margin-bottom:12px">
+        <div class="cmd-syntax">git rebase main</div>
+        <h3>Réécrire l'histoire de ta branche</h3>
+        <p>Au lieu de créer un commit de fusion, le rebase <strong>déplace</strong> tous les commits de ta branche pour qu'ils commencent après le dernier commit de main. Résultat : une histoire linéaire et ultra propre. Ne jamais rebase sur une branche partagée !</p>
+      </div>
+
+      <div class="cmd-card c-purple" style="margin-bottom:20px">
+        <div class="cmd-syntax">git cherry-pick [hash]</div>
+        <h3>Importer UN seul commit</h3>
+        <p>Tu veux récupérer une seule correction de la branche <code style="font-family:var(--mono);color:var(--yellow)">junior</code> dans <code style="font-family:var(--mono);color:var(--purple)">main</code> sans tout fusionner ? Cherry-pick importe uniquement ce commit.</p>
+      </div>
+
+      <div class="code-block">
+        <span class="line cmt"># Rebase : junior se reconstruit après le dernier commit de main</span>
+        <span class="line"><span class="cmd">git switch</span> <span class="branch">junior</span></span>
+        <span class="line"><span class="cmd">git rebase</span> <span class="branch">main</span></span>
+        <span class="line ok">Successfully rebased and updated refs/heads/junior.</span>
+        <span class="line"> </span>
+        <span class="line cmt"># Cherry-pick : importer juste le commit "fix header" de gulu</span>
+        <span class="line"><span class="cmd">git log</span> --oneline <span class="branch">gulu</span></span>
+        <span class="line info">a3f12bc fix header mobile ← je veux juste celui-là</span>
+        <span class="line info">e4d90ab autres trucs de gulu</span>
+        <span class="line"><span class="cmd">git switch</span> <span class="branch">main</span></span>
+        <span class="line"><span class="cmd">git cherry-pick</span> a3f12bc</span>
+        <span class="line ok">✓ [main f1a2b3c] fix header mobile</span>
+      </div>
+
+      <div class="cmd-card c-yellow" style="margin-top:16px">
+        <div class="cmd-syntax">git commit --amend</div>
+        <h3>Corriger le dernier commit</h3>
+        <p>Tu as fait une faute dans le message ou oublié un fichier dans le dernier commit ? <code style="font-family:var(--mono);color:var(--accent)">amend</code> modifie ce commit. <span class="danger-tag">⚠️ Ne pas faire si déjà pushé</span></p>
+      </div>
+
+      <div class="code-block">
+        <span class="line cmt"># Corriger le message du dernier commit</span>
+        <span class="line"><span class="cmd">git commit</span> --amend -m <span class="str">"fix header mobile responsive"</span></span>
+        <span class="line"> </span>
+        <span class="line cmt"># Ajouter un fichier oublié au dernier commit</span>
+        <span class="line"><span class="cmd">git add</span> footer.php</span>
+        <span class="line"><span class="cmd">git commit</span> --amend --no-edit   <span class="cmt"># garde le même message</span></span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+
+    <!-- ══════════════════════════════════════
+         SECTION 10 — SCÉNARIOS CONCRETS
+    ══════════════════════════════════════ -->
+    <section class="section" id="scenarios">
+      <div class="section-header">
+        <span class="section-num">10</span>
+        <h2>Scénarios concrets</h2>
+      </div>
+
+      <!-- Scénario 1 -->
+      <div class="scenario">
+        <div class="scenario-header">
+          <span>SCÉNARIO 1</span>
+          <strong>Junior développe une feature, la merge dans main</strong>
+        </div>
+        <div class="scenario-body">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git switch main</div>
+              <p>S'assurer d'être sur main avant de créer une branche</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git switch -c junior</div>
+              <p>Créer la branche junior et y aller</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git add . && git commit -m "feature panier v2"</div>
+              <p>Travailler et commiter sur junior</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git switch main && git merge junior</div>
+              <p>Revenir sur main, puis fusionner junior</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git push origin main</div>
+              <p>Envoyer le résultat sur GitHub</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scénario 2 -->
+      <div class="scenario">
+        <div class="scenario-header">
+          <span>SCÉNARIO 2</span>
+          <strong>Gulu a fait une erreur, on annule son dernier commit</strong>
+        </div>
+        <div class="scenario-body">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git switch gulu</div>
+              <p>Aller sur la branche gulu</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git log --oneline -3</div>
+              <p>Voir les derniers commits pour identifier l'erreur</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git reset --soft HEAD~1</div>
+              <p>Annuler le dernier commit en gardant les fichiers modifiés</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git commit -m "fix: correction du bug css"</div>
+              <p>Recommiter proprement avec le bon message</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scénario 3 -->
+      <div class="scenario">
+        <div class="scenario-header">
+          <span>SCÉNARIO 3</span>
+          <strong>Récupérer uniquement le fix CSS de gulu dans main</strong>
+        </div>
+        <div class="scenario-body">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git log --oneline gulu</div>
+              <p>Trouver le hash du commit précis sur gulu</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git switch main</div>
+              <p>Aller sur main</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="cmd-syntax">git cherry-pick a3f12bc</div>
+              <p>Importer uniquement ce commit dans main, sans toucher au reste de gulu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+
+    <!-- ══════════════════════════════════════
+         SECTION 11 — TRAINING
+    ══════════════════════════════════════ -->
+    <section id="training">
+      <div class="training-header">
+        <h2>✦ Terminal Training</h2>
+      </div>
+      <p class="training-sub">Tape une commande Git et appuie sur Entrée pour voir son explication. Si la commande est inconnue, tu verras la commande la plus proche suggérée.</p>
+
+      <div class="terminal-wrap">
+        <div class="terminal-bar">
+          <div class="t-dot r"></div>
+          <div class="t-dot y"></div>
+          <div class="t-dot g"></div>
+          <span>bash — JadBoboM</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-history" id="terminal-history"></div>
+          <div class="terminal-input-row">
+            <span class="t-prompt-label">joker@main:~/JadBoboM$&nbsp;</span>
+            <input type="text" id="git-input" placeholder="tape une commande git ici..." autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+      </div>
+
+      <div class="result-panel" id="result-panel">
+        <div class="r-title" id="r-title"></div>
+        <div class="r-desc" id="r-desc"></div>
+        <div class="r-usage" id="r-usage"></div>
+        <div class="r-danger" id="r-danger"></div>
+      </div>
+
+      <div class="score-bar">
+        <span class="score-label">Commandes testées</span>
+        <span class="score-val" id="score-val">0</span>
+      </div>
+
+      <div class="hint-list">
+        <h4>Exemples à essayer</h4>
+        <div class="hint-chips" id="hint-chips">
+          <span class="hint-chip" onclick="fillInput('git status')">git status</span>
+          <span class="hint-chip" onclick="fillInput('git add .')">git add .</span>
+          <span class="hint-chip" onclick="fillInput('git commit -m \"test\"')">git commit</span>
+          <span class="hint-chip" onclick="fillInput('git switch -c junior')">git switch -c junior</span>
+          <span class="hint-chip" onclick="fillInput('git merge gulu')">git merge gulu</span>
+          <span class="hint-chip" onclick="fillInput('git reset --soft HEAD~1')">git reset --soft</span>
+          <span class="hint-chip" onclick="fillInput('git stash')">git stash</span>
+          <span class="hint-chip" onclick="fillInput('git rebase main')">git rebase</span>
+          <span class="hint-chip" onclick="fillInput('git cherry-pick a3f12bc')">git cherry-pick</span>
+          <span class="hint-chip" onclick="fillInput('git remote -v')">git remote -v</span>
+          <span class="hint-chip" onclick="fillInput('git log --oneline')">git log</span>
+          <span class="hint-chip" onclick="fillInput('git pull origin main')">git pull</span>
+          <span class="hint-chip" onclick="fillInput('git revert e225ad6')">git revert</span>
+          <span class="hint-chip" onclick="fillInput('git commit --amend')">git amend</span>
+          <span class="hint-chip" onclick="fillInput('git branch -d junior')">git branch -d</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
