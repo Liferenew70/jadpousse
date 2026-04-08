@@ -1,0 +1,43 @@
+le tuto est bloqué à ce niveau, je fais un git add . et après je fais un commit, mais rien, on avance pas, que faire ?
+je dois écrire comment ? ou est ce erreru de code ?
+
+que les terminale prend en compte history, pour lister les commands écrite, qu'il prenne ls, pour listé les fichiers, qu'il prend en copte git status, 
+
+Et en bas des fichier en bas de nouveau fichier, on doit voir U, les fichier indexé A, et les modification M.
+essayons de faire le vs code ainis
+
+tu vois avec les image comment changement s'actualise, changement indexé 
+l'éditeur de modificaiton des fichiers
+
+bref je t'ai donné une idée (40%) ajoute tout ce que je t'ai pas dit, on doit avoir 90% sur mon site, et n'oublie pas qu'il doit être responsive, commence
+que les chose de basde du temrinale fonctionne (pwd, ls, ls -a, clear, exit, touch fichier, mkdir , mkdir -p, rm -r, ...........)
+commençons
+
+fait que dans notre éditeur, l'utilsateru puisse modifier maintenant
+
+dans le debut faites un h1 , puis dit lui de faire init et les autre commande, puis apr-s qu'il ajoute un <p> puis fait un deuximé commit et apès il devra envoyer sur git hub, puis sur git hub, ajout le paragaph : modifié dépuis github
+
+et il doit récupé, pull, et tu dois lui explique que git est le local et git hubl la version en ligne, et pourqouoi (github, juste e n ligne pou rne pas perdre, ... et facile à partarger et récupéer e...)
+
+et revnu, il doit creer une bracnhe, y aller, ajouter un fichier branch.html puis dans le index, il doit ajout un <p> fait depuis la deuxième branch, puis il va faire une fusion du fichier vide et du paragra aouté dans index
+pou rvoir, et fair un défusiinnemnet, puis ajouté un lien <a> , fait tout jusqu'au commit, réculer d'uncommit, avancé d'un commit, suprimé un commit, puis fusionné le tout
+
+et la, donnez lui des exercice qui vont faire parcourir toutes les commandes du help
+et tu dois touijours expiquer les commandes , des indices dans l'exo ... (tout ça s'il cliqu sur accompagment) sinon s'il n'a pas cliquer, que els commandes de base du terminale foncitonne et qund il tape uen commende tu expliqe, dit ce que ça fait, ou dit le résulta, alors, créons un truc pro , autoname comme si on fessait le codepen de git et git hub
+j'attends le premier fichier.
+voici ce que je propose :
+index : où va réposer les fichiers
+termiale : notre terminal
+github : la partie smuté
+grahp :  les deux grahes comme sur vs code
+play.js : le js du index
+style.css : le css de index
+mets le css des autre dans leur propre fichier
+
+(tout les fichier doisvent ^etre sur index, subdivisé e ncadre rongnable, déplcqcble
+
+mais sur mobile, les choses devront être un peu pétite, trouve des police et raille pour mobile et d'autre pour pc.
+
+metss tous ce qu'on avait, et ajoute tous, les commandes, les fonctionnalités .... 
+
+débrouille toi, ça doit être, responsive sur mobile, tu dois trouver les posotin exatemtn pour cahque appareil
