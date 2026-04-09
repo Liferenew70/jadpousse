@@ -1,0 +1,273 @@
+/* =========================================================
+   github.css — Styles spécifiques au panneau GitHub simulé
+   ========================================================= */
+
+/* ===== WRAPPER ===== */
+#github-wrap {
+    background: var(--surface);
+    overflow: hidden;
+    border-left: 1px solid var(--border);
+}
+
+/* ===== HEADER REPO ===== */
+.gh-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: clamp(8px, 1.5vw, 12px) clamp(8px, 1.5vw, 14px);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.gh-logo {
+    width: clamp(18px, 2.5vw, 24px);
+    height: clamp(18px, 2.5vw, 24px);
+    color: var(--text);
+    flex-shrink: 0;
+}
+
+.gh-ids {
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.gh-user { color: var(--cyan); flex-shrink: 0; }
+.gh-slash { color: var(--text-muted); margin: 0 1px; flex-shrink: 0; }
+.gh-repo { color: var(--text-bright); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.gh-vis {
+    font-size: clamp(0.45rem, 0.6vw + 0.1rem, 0.55rem);
+    padding: 1px 6px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    color: var(--text-dim);
+    margin-left: 6px;
+    flex-shrink: 0;
+    letter-spacing: 0.2px;
+}
+
+
+/* ===== ONGLETS ===== */
+.gh-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    overflow-x: auto;
+    background: var(--surface);
+}
+
+.gh-tab {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    padding: clamp(5px, 0.8vw, 8px) clamp(8px, 1.2vw, 14px);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color var(--transition);
+}
+
+.gh-tab:hover { color: var(--text); }
+
+.gh-tab.active {
+    color: var(--text-bright);
+    border-bottom-color: var(--green);
+}
+
+.gh-tab-count {
+    font-size: 0.5rem;
+    background: var(--surface2);
+    padding: 0 5px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    min-width: 14px;
+    text-align: center;
+}
+
+
+/* ===== CONTENU ===== */
+.gh-content {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    background: var(--surface);
+}
+
+.gh-pane { display: none; }
+.gh-pane.active { display: block; }
+
+
+/* ===== ONGLET CODE ===== */
+.gh-file-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px clamp(8px, 1.2vw, 14px);
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+}
+
+.gh-file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(4px, 0.7vw, 7px) clamp(8px, 1.2vw, 14px);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--text);
+    gap: 6px;
+}
+
+.gh-file-row:last-child { border-bottom: none; }
+
+.gh-file-name {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gh-file-icon { font-size: 0.8rem; flex-shrink: 0; }
+
+/* Badges statut */
+.gh-file-status {
+    font-size: 0.5rem;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+}
+
+.gh-file-status.clean    { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+.gh-file-status.modified { background: var(--cyan-dim);  color: var(--cyan);  border: 1px solid rgba(0,229,255,0.15); }
+.gh-file-status.staged   { background: var(--yellow-dim);color: var(--yellow); border: 1px solid rgba(255,202,40,0.15); }
+.gh-file-status.added    { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+.gh-file-status.deleted  { background: var(--red-dim);   color: var(--red);   border: 1px solid rgba(255,82,82,0.15); }
+
+
+/* ===== BOUTON SIMULER MODIF ===== */
+.gh-sim-btn {
+    display: block;
+    width: calc(100% - clamp(16px, 3vw, 28px));
+    margin: clamp(8px, 1.5vw, 14px) auto;
+    padding: clamp(6px, 0.8vw, 8px) 10px;
+    background: transparent;
+    border: 1px dashed var(--border-light);
+    border-radius: var(--radius);
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    cursor: pointer;
+    text-align: center;
+    transition: all var(--transition);
+}
+
+.gh-sim-btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: var(--cyan-dim);
+}
+
+
+/* ===== ONGLET COMMITS ===== */
+.gh-commit-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: clamp(5px, 0.8vw, 8px) clamp(8px, 1.2vw, 14px);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+}
+
+.gh-commit-row:last-child { border-bottom: none; }
+
+.gh-commit-hash {
+    color: var(--cyan);
+    flex-shrink: 0;
+    letter-spacing: 0.2px;
+    margin-top: 1px;
+}
+
+.gh-commit-msg {
+    color: var(--text);
+    flex: 1;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.gh-commit-msg.merge { color: var(--purple); font-style: italic; }
+.gh-commit-msg.revert { color: var(--yellow); }
+
+.gh-commit-time {
+    color: var(--text-muted);
+    font-size: 0.5rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+    white-space: nowrap;
+}
+
+
+/* ===== ONGLET BRANCHES ===== */
+.gh-branch-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: clamp(4px, 0.7vw, 7px) clamp(8px, 1.2vw, 14px);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--text);
+}
+
+.gh-branch-row:last-child { border-bottom: none; }
+.gh-branch-row.default { background: var(--green-dim); }
+
+.gh-branch-icon { font-size: 0.8rem; flex-shrink: 0; width: 16px; text-align: center; }
+.gh-branch-name { flex: 1; min-width: 0; }
+
+.gh-branch-badge {
+    font-size: 0.48rem;
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.gh-branch-badge.def     { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+.gh-branch-badge.tracked { background: var(--cyan-dim);  color: var(--cyan);  border: 1px solid rgba(0,229,255,0.15); }
+
+
+/* ===== ÉTAT VIDE ===== */
+.gh-empty {
+    padding: clamp(16px, 3vw, 28px) 14px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-style: italic;
+    line-height: 1.5;
+}

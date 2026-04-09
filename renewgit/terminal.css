@@ -1,0 +1,131 @@
+/* =========================================================
+   terminal.css — Styles spécifiques au panneau Terminal
+   ========================================================= */
+
+/* ===== WRAPPER ===== */
+#terminal-wrap {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100px;
+    overflow: hidden;
+    background: var(--bg-deep);
+}
+
+/* ===== CORPS ===== */
+.term-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(4px, 1vw, 8px) clamp(6px, 1.2vw, 12px);
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    background: var(--bg-deep);
+}
+
+/* ===== HISTORIQUE ===== */
+.term-history {
+    flex: 1;
+    overflow-y: auto;
+    word-break: break-word;
+    margin-bottom: 4px;
+}
+
+/* ===== LIGNES ===== */
+.t-line {
+    margin-bottom: 1px;
+    animation: termFade 0.1s ease;
+}
+
+@keyframes termFade {
+    from { opacity: 0; transform: translateY(2px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Types de lignes */
+.t-line.cmd  { color: var(--text); }
+.t-line.ok   { color: var(--green); }
+.t-line.err  { color: var(--red); }
+.t-line.warn { color: var(--yellow); }
+.t-line.info { color: var(--text-dim); }
+
+.t-line.sys {
+    color: var(--cyan);
+    font-size: var(--fs-xs);
+    opacity: 0.8;
+}
+
+.t-line.guide {
+    color: var(--cyan);
+    border-left: 2px solid var(--green-border);
+    padding-left: 8px;
+    margin: 3px 0;
+}
+
+/* Code inline */
+.t-line code {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--cyan);
+    background: var(--cyan-dim);
+    padding: 0 3px;
+    border-radius: 2px;
+}
+
+/* ===== LIGNE D'ENTRÉE ===== */
+.term-input-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.term-prompt {
+    color: var(--green);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-right: 4px;
+    font-weight: 500;
+}
+
+#term-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-bright);
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    caret-color: var(--green);
+    padding: 0;
+}
+
+#term-input:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#term-input::selection {
+    background: rgba(0,230,118,0.15);
+    color: var(--text-bright);
+}
+
+/* ===== GHOST TEXT (SUGGESTION) ===== */
+#term-suggest {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--text-muted);
+    opacity: 0.3;
+    pointer-events: none;
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    white-space: pre;
+    padding: 0;
+}

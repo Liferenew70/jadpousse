@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>GitPlay — Simulateur Git & GitHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="terminal.css">
+    <link rel="stylesheet" href="github.css">
+</head>
+<body>
+
+    <!-- ===== ONBOARDING ===== -->
+    <div id="onboarding-overlay">
+        <div class="onb-card">
+            <div class="onb-top">
+                <span class="onb-logo">Git<span class="onb-logo-alt">Play</span></span>
+                <span class="onb-badge">SETUP</span>
+            </div>
+            <p class="onb-text">
+                Bienvenue dans le simulateur Git interactif.<br>
+                Tu vas apprendre Git &amp; GitHub en pratiquant directement.<br>
+                Des fichiers <code>index.html</code> et <code>style.css</code> sont prêts dans ton workspace.
+            </p>
+            <div class="onb-fields">
+                <div>
+                    <label for="inp-user">Utilisateur GitHub</label>
+                    <input type="text" id="inp-user" placeholder="jadBoboM" autocomplete="off" spellcheck="false">
+                </div>
+                <div>
+                    <label for="inp-repo">Nom du dépôt</label>
+                    <input type="text" id="inp-repo" placeholder="mon-projet" autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+            <button id="btn-start" disabled>Lancer l'environnement</button>
+            <p class="onb-err" id="onb-error"></p>
+        </div>
+    </div>
+
+    <!-- ===== GUIDE FLOTTANT ===== -->
+    <div id="guide-panel" class="hidden">
+        <div class="guide-head">
+            <span class="guide-pulse"></span>
+            <span>Accompagnement</span>
+            <button id="btn-close-guide" title="Fermer">&#10005;</button>
+        </div>
+        <div class="guide-scroll" id="guide-body"></div>
+    </div>
+
+    <!-- ===== APP PRINCIPAL ===== -->
+    <div id="app" class="hidden">
+
+        <!-- Toolbar -->
+        <header id="toolbar">
+            <div class="tb-left">
+                <span class="tb-logo">Git<span class="tb-logo-alt">Play</span></span>
+                <span class="tb-sep"></span>
+                <span class="tb-repo" id="tb-repo">&#8212;</span>
+            </div>
+            <div class="tb-right">
+                <label class="tb-toggle" title="Activer l'accompagnement guidé">
+                    <input type="checkbox" id="chk-guide">
+                    <span class="tb-toggle-track"></span>
+                    <span class="tb-toggle-label">Guide</span>
+                </label>
+                <button id="btn-theme" class="tb-icon-btn" title="Changer de thème">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Workspace -->
+        <div id="workspace">
+
+            <!-- Explorateur -->
+            <aside id="explorer">
+                <div class="exp-section">
+                    <div class="exp-section-title">EXPLORATEUR</div>
+                    <div class="exp-folder">
+                        <span class="exp-chevron" id="exp-chevron">&#9660;</span>
+                        <span class="exp-folder-name" id="exp-root-name">mon-projet</span>
+                    </div>
+                    <div class="exp-tree" id="file-tree"></div>
+                </div>
+                <div class="exp-section">
+                    <div class="exp-section-title">
+                        MODIFICATIONS
+                        <span class="exp-count" id="changes-count">0</span>
+                    </div>
+                    <div class="exp-changes" id="changes-list"></div>
+                </div>
+            </aside>
+
+            <div class="resize-handle rh-h" id="rh-explorer"></div>
+
+            <!-- Colonne centrale -->
+            <div id="center-col">
+
+                <!-- Éditeur -->
+                <div id="editor-wrap">
+                    <div class="editor-tabs" id="editor-tabs"></div>
+                    <div class="editor-infobar">
+                        <span id="editor-file-name">&#8212;</span>
+                        <span class="editor-pos" id="editor-pos">Ln 1, Col 1</span>
+                    </div>
+                    <div class="editor-body" id="editor-body">
+                        <div class="editor-welcome" id="editor-welcome">
+                            <div class="ew-icon">&#8967;</div>
+                            <div class="ew-title">GitPlay</div>
+                            <div class="ew-sub">Ouvre un fichier depuis l'explorateur pour commencer à éditer</div>
+                        </div>
+                        <div class="editor-code" id="editor-code">
+                            <div class="line-numbers" id="line-numbers"></div>
+                            <textarea id="code-area" spellcheck="false" autocomplete="off"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resize-handle rh-v" id="rh-graph"></div>
+
+                <!-- Graph -->
+                <div id="graph-wrap">
+                    <div class="panel-bar">
+                        <span class="panel-bar-title">GIT GRAPH</span>
+                    </div>
+                    <div class="graph-canvas-wrap" id="graph-container">
+                        <canvas id="git-graph-canvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="resize-handle rh-v" id="rh-terminal"></div>
+
+                <!-- Terminal -->
+                <div id="terminal-wrap">
+                    <div class="panel-bar">
+                        <span class="panel-bar-title">TERMINAL</span>
+                        <div class="panel-bar-actions">
+                            <button class="panel-bar-btn" id="btn-clear">Vider</button>
+                        </div>
+                    </div>
+                    <div class="term-body" id="term-body">
+                        <div class="term-history" id="term-history"></div>
+                        <div class="term-input-row">
+                            <span class="term-prompt" id="term-prompt">~ $</span>
+                            <input type="text" id="term-input" autocomplete="off" spellcheck="false" disabled>
+                            <span class="term-suggest" id="term-suggest"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resize-handle rh-h" id="rh-github"></div>
+
+            <!-- GitHub simulé -->
+            <aside id="github-wrap">
+                <div class="gh-header">
+                    <svg class="gh-logo" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <div class="gh-ids">
+                        <span class="gh-user" id="gh-user">user</span>
+                        <span class="gh-slash">/</span>
+                        <span class="gh-repo" id="gh-repo">repo</span>
+                        <span class="gh-vis">Public</span>
+                    </div>
+                </div>
+                <div class="gh-tabs">
+                    <button class="gh-tab active" data-tab="code">Code</button>
+                    <button class="gh-tab" data-tab="commits">Commits <span class="gh-tab-count" id="gh-count-c">0</span></button>
+                    <button class="gh-tab" data-tab="branches">Branches <span class="gh-tab-count" id="gh-count-b">1</span></button>
+                </div>
+                <div class="gh-content">
+                    <div class="gh-pane active" id="pane-code">
+                        <button class="gh-sim-btn" id="gh-edit-btn">&#9998; Simuler une modification depuis GitHub</button>
+                        <div class="gh-file-head">
+                            <span>Fichier</span>
+                            <span>Statut</span>
+                        </div>
+                        <div id="gh-files-list"></div>
+                    </div>
+                    <div class="gh-pane" id="pane-commits">
+                        <div id="gh-commits-list">
+                            <div class="gh-empty">Aucun commit poussé.</div>
+                        </div>
+                    </div>
+                    <div class="gh-pane" id="pane-branches">
+                        <div id="gh-branches-list"></div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+
+        <!-- Status bar (desktop) -->
+        <footer id="status-bar">
+            <div class="sb-left">
+                <span id="sb-branch">&#8967; main</span>
+            </div>
+            <div class="sb-right">
+                <span class="sb-item" id="sb-status">Prêt</span>
+            </div>
+        </footer>
+
+        <!-- Navigation mobile -->
+        <nav id="mobile-nav">
+            <button class="mob-btn active" data-panel="explorer" title="Fichiers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                <span>Fichiers</span>
+            </button>
+            <button class="mob-btn" data-panel="editor" title="Éditeur">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <span>Éditeur</span>
+            </button>
+            <button class="mob-btn" data-panel="terminal" title="Terminal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                <span>Terminal</span>
+            </button>
+            <button class="mob-btn" data-panel="graph" title="Graph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="12" y1="8" x2="5" y2="16"/><line x1="12" y1="8" x2="19" y2="16"/></svg>
+                <span>Graph</span>
+            </button>
+            <button class="mob-btn" data-panel="github" title="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>GitHub</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="play.js"></script>
+</body>
+</html>
