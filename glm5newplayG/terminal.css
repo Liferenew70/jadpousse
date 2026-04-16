@@ -1,0 +1,354 @@
+/* =========================================================
+   terminal.css — Styles spécifiques au panneau Terminal
+   ========================================================= */
+
+/* ===== CORPS TERMINAL ===== */
+#terminal-panel {
+    background: var(--bg-deep);
+}
+
+#term-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(4px, 1vw, 8px) clamp(6px, 1.2vw, 12px);
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    background: var(--bg-deep);
+    min-height: 0;
+}
+
+
+/* ===== ZONE DE SORTIE (Historique) ===== */
+#term-history {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    word-break: break-word;
+    margin-bottom: 4px;
+    min-height: 0;
+}
+
+
+/* ===== LIGNES DE TERMINAL ===== */
+.t-line {
+    margin-bottom: 1px;
+    animation: tLineIn 0.1s ease;
+}
+
+@keyframes tLineIn {
+    from { opacity: 0; transform: translateY(2px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Types de lignes */
+.t-line.cmd {
+    color: var(--text);
+    white-space: pre-wrap;
+}
+
+.t-line.ok {
+    color: var(--green);
+}
+
+.t-line.err {
+    color: var(--red);
+}
+
+.t-line.warn {
+    color: var(--yellow);
+}
+
+.t-line.info {
+    color: var(--text-dim);
+}
+
+.t-line.sys {
+    color: var(--cyan);
+    font-size: var(--fs-xs);
+    opacity: 0.8;
+}
+
+.t-line.guide {
+    color: var(--cyan);
+    border-left: 2px solid var(--cyan-border);
+    padding-left: clamp(6px, 1vw, 10px);
+    margin: 3px 0;
+}
+
+/* Code inline dans le terminal */
+.t-line code {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--cyan);
+    background: var(--cyan-dim);
+    padding: 0 3px;
+    border-radius: 2px;
+}
+
+/* Gras dans les lignes */
+.t-line strong {
+    color: var(--text-bright);
+    font-weight: 600;
+}
+
+/* Listes indentées dans le terminal */
+.t-line.indent {
+    padding-left: clamp(8px, 2vw, 16px);
+}
+
+/* Séparateur dans l'aide */
+.t-line.sep {
+    color: var(--border-light);
+    user-select: none;
+}
+
+
+/* ===== LIGNE D'ENTRÉE ===== */
+#term-input-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+    min-height: calc(var(--fs-sm) * 1.55 + 4px);
+}
+
+/* Prompt dynamique */
+#term-prompt {
+    color: var(--green);
+    font-size: var(--fs-sm);
+    font-family: var(--mono);
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-right: clamp(3px, 0.5vw, 6px);
+    line-height: 1.55;
+}
+
+/* Champ de saisie */
+#term-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-bright);
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    caret-color: var(--green);
+    padding: 0;
+}
+
+#term-input:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+#term-input::selection {
+    background: rgba(63,185,80,0.18);
+    color: var(--text-bright);
+}
+
+
+/* ===== SUGGESTION (GHOST TEXT) ===== */
+#term-suggest {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--text-muted);
+    opacity: 0.22;
+    pointer-events: none;
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    white-space: pre;
+    padding: 0;
+}
+
+
+/* ===== BOUTON VIDER (dans panel-bar) ===== */
+#btn-clear-term {
+    font-family: var(--mono);
+    font-size: 0.5rem;
+    padding: 1px 6px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+#btn-clear-term:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLETTE
+   ========================================================= */
+@media (max-width: 1024px) {
+    #term-body {
+        padding: 6px 10px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+@media (max-width: 768px) {
+    #term-body {
+        padding: 5px 8px;
+    }
+
+    #term-prompt {
+        font-size: var(--fs-xs);
+        margin-right: 3px;
+    }
+
+    #term-input {
+        font-size: var(--fs-xs);
+    }
+
+    #term-suggest {
+        font-size: var(--fs-xs);
+    }
+
+    .t-line code {
+        font-size: 0.48rem;
+    }
+
+    .t-line.sys {
+        font-size: 0.48rem;
+    }
+
+    .t-line.guide {
+        padding-left: 6px;
+    }
+
+    .t-line.indent {
+        padding-left: 6px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — PETIT MOBILE
+   ========================================================= */
+@media (max-width: 480px) {
+    #term-body {
+        padding: 4px 6px;
+    }
+
+    .t-line {
+        margin-bottom: 0;
+        line-height: 1.45;
+    }
+
+    .t-line.guide {
+        border-left-width: 1px;
+        padding-left: 4px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MONTRES / EXTRÊMES
+   ========================================================= */
+@media (max-width: 350px) {
+    #term-body {
+        padding: 3px 4px;
+    }
+
+    #term-prompt {
+        font-size: 0.5rem;
+        margin-right: 2px;
+    }
+
+    #term-input {
+        font-size: 0.5rem;
+    }
+
+    #term-suggest {
+        font-size: 0.5rem;
+    }
+
+    .t-line {
+        font-size: 0.5rem;
+    }
+
+    .t-line code {
+        font-size: 0.44rem;
+    }
+
+    .t-line.indent {
+        padding-left: 4px;
+    }
+
+    #btn-clear-term {
+        font-size: 0.42rem;
+        padding: 1px 4px;
+    }
+}
+
+@media (max-width: 250px) {
+    #term-prompt {
+        font-size: 0.44rem;
+    }
+
+    #term-input {
+        font-size: 0.44rem;
+    }
+
+    #term-suggest {
+        font-size: 0.44rem;
+    }
+
+    .t-line {
+        font-size: 0.44rem;
+    }
+
+    .t-line.code,
+    .t-line code {
+        font-size: 0.4rem;
+    }
+}
+
+@media (max-width: 180px) {
+    #term-prompt {
+        font-size: 0.38rem;
+    }
+
+    #term-input {
+        font-size: 0.38rem;
+    }
+
+    #term-suggest {
+        display: none;
+    }
+
+    .t-line {
+        font-size: 0.38rem;
+    }
+
+    .t-line.guide {
+        border-left: none;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 120px) {
+    #term-prompt {
+        max-width: 20px;
+        overflow: hidden;
+        text-overflow: clip;
+    }
+
+    .t-line.indent {
+        padding-left: 2px;
+    }
+}
